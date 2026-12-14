@@ -54,7 +54,7 @@ iphone-demo: ## Simulateur iPhone avec des données d'exemple en mémoire
 
 test: project ## Lance les tests unitaires (sur Mac)
 	@$(XCODEBUILD) -destination '$(MAC_DEST)' CODE_SIGN_IDENTITY="-" test 2>&1 \
-		| grep -E "^(✔|✘)|error:|\*\* TEST" | grep -vE "^✔ Test [a-zA-Z]+\(\) passed"
+		| grep -E "^(✔|✘)|: error:|\*\* TEST" | grep -vE "^✔ Test [a-zA-Z]+\(\) passed"
 
 clean: ## Supprime les fichiers de compilation et le projet généré
 	rm -rf build $(PROJECT)

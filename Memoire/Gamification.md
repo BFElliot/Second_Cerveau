@@ -76,7 +76,7 @@ Dessiné en code (vectoriel), il s'adapte donc à chaque thème. Deux axes :
 | Fatigué | 40–59 | Yeux mi-clos, bouche neutre |
 | Épuisé | < 40 | Petit nuage au-dessus, triste, couleurs ternes |
 
-**Calcul de la vitalité** (sur les derniers jours), partant de 50 :
+**Calcul de la vitalité** (sur les derniers jours), partant de 60 (un profil neuf est « En forme ») :
 - règles d'hier respectées : +15, hier manqué : −10 ;
 - progression des règles aujourd'hui : jusqu'à +15 ;
 - habitudes du jour : jusqu'à +15 ;
