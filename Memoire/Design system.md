@@ -45,6 +45,13 @@ Option native : **SF Pro Rounded**, sans police à embarquer.
 - **Héros** : grand titre, chiffre clé géant (80 %, 0/5, $1,120), légende.
 - **Illustration** : galets 3D empilés colorés par catégorie (signature visuelle de l'écran Today).
 
+## Ajouts de l'app
+
+- **Avatar cerveau** (`BrainAvatar`) : rose pastel aux stades Graine, Éveillé et Lumineux, lavande au stade Sage, violet-bleu au stade Cosmique. Couleurs fixes, pour garder son identité quel que soit le thème. Voir [[Gamification]].
+- **Couleur de la progression de jeu** : le rôle `special` (violet dans Crème) pour l'XP, les niveaux et le Pomodoro en phase Focus.
+- **Badge de niveau** : cerveau dans un anneau de progression, numéro du niveau en pastille.
+- **Thèmes bonus** : Aurore (rose poudré), Forêt (vert sombre), Or (noir chaud et doré, serif), Cosmos (espace violet). Voile et cadenas tant qu'ils sont verrouillés.
+
 ## Adaptation iPhone
 
 La barre de 9 onglets ne tient pas sur iPhone : voir [[Questions ouvertes]].

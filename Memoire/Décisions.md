@@ -87,3 +87,10 @@ Format : date, décision, raison. Les plus récentes en bas.
 - **Pas de temps d'écran** pour l'instant : l'API d'Apple ne marche que sur iPhone, exige un compte payant et une approbation d'Apple.
 - L'XP ne se perd jamais ; ce qui va moins bien fait baisser l'**état** de l'avatar.
 - L'XP est **calculée à partir des données** (pas de journal d'XP séparé) : cohérente quand on décoche, sans triche possible.
+
+## 2026-12-14 : gamification v1, choix de mise en œuvre
+
+- Le **cerveau en haut à gauche ouvre l'onglet Focus**. La personnalisation passe par le menu du thème (« Personnaliser… ») et `⌘,` sur Mac.
+- **Vitalité de départ à 60** (au lieu de 50) : un profil neuf est « En forme ».
+- Chaque passage de niveau n'est **fêté qu'une fois**.
+- Les données de démo (`-inMemory`) **n'enregistrent ni niveau ni minuteur** : elles ne débloquent pas de thème bonus pour de vrai.

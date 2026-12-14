@@ -19,10 +19,17 @@ tags: [roadmap]
 - [x] Tests de la logique des plages horaires (10 tests)
 - [x] Passage en local uniquement (pas de synchro iCloud)
 - [x] Règles journalières + suivi des jours respectés sur Aujourd'hui (9 tests)
+- [x] Dépôt public : .gitignore, README, Makefile, historique nettoyé
+- [x] Gamification v1 ([[Gamification]]) :
+  - XP, niveaux, titres ;
+  - avatar cerveau ;
+  - onglet Focus avec Pomodoro ;
+  - thèmes bonus ;
+  - 13 tests, 32 au total.
 
 ## En cours
 
-- [ ] Choisir le prochain onglet (proposition : Cerveau, cœur du « second cerveau »)
+- [ ] Améliorer chaque onglet selon tes besoins : remplir les lignes « Tes besoins » de [[Backlog des onglets]]
 
 ## À venir
 
@@ -32,6 +39,6 @@ tags: [roadmap]
 - [ ] Soins (routines, types de jour, produits)
 - [ ] Sport (objectif, journal, calendrier)
 - [ ] Budget (revenus, factures, catégories)
-- [ ] Gamification (à présenter, fera évoluer les thèmes)
+- [ ] Gamification v2 : succès, défis de la semaine, accessoires d'avatar, XP des nouveaux onglets
 - [ ] Synchro entre appareils (reportée)
 - [ ] Icône de l'app

@@ -1,6 +1,6 @@
 ---
 tags: [gamification, conception]
-statut: v1 (squelette)
+statut: v1 en place dans l'app
 ---
 
 # Gamification
@@ -102,6 +102,37 @@ Les 6 thèmes actuels restent libres. Thèmes exclusifs débloqués par niveau :
 | 6 | Forêt |
 | 10 | Or |
 | 15 | Cosmos |
+
+## Mise en œuvre (v1)
+
+![[app-v0.4-focus.jpg]]
+
+**Logique pure, testée** (`SecondCerveauTests/GamificationTests.swift`, 13 tests) :
+- `Support/Gamification.swift` : barème (`XPRules`), niveaux et titres (`LevelSystem`), stades (`AvatarStage`), vitalité et humeur (`Vitality`, `Mood`), calcul de l'XP (`XPCalculator`).
+- `Support/Pomodoro.swift` : machine à états du minuteur. Elle repose sur une date de fin, donc le temps continue de s'écouler quand l'app est fermée.
+
+**Dans l'app** :
+- `Support/GameCenter.swift` : état partagé (niveau, résumé, pastille d'XP, passage de niveau). Le dernier niveau est gardé dans les réglages de l'appareil, pour appliquer tout de suite un thème bonus au lancement.
+- `Support/PomodoroController.swift` : actions du minuteur, sauvegarde de son état, notification locale de fin.
+- `Features/Focus/GameOverlays.swift` :
+  - `GamificationMonitor`, une vue invisible à la racine, recalcule le jeu à chaque changement de données et chaque minute ;
+  - il enregistre aussi les sessions terminées dans le modèle `FocusSession` ;
+  - le même fichier contient la pastille « +N XP », la célébration de niveau, le badge cerveau, le mini-minuteur et la puce de niveau de l'accueil.
+- `DesignSystem/BrainAvatar.swift` : le cerveau, dessiné en code (`Canvas`) :
+  - lobes en cercles, contour, dégradé, plis ;
+  - visage selon l'humeur ;
+  - décor selon le stade : pousse, étincelles, auréole, orbite et étoiles.
+- `Features/Focus/FocusView.swift` : l'onglet, avec les cartes avatar, Pomodoro, XP du jour, titres, thèmes bonus, évolution et barème.
+
+**Choix faits en codant** :
+- Vitalité de départ à **60** : un profil neuf est « En forme » et non « Fatigué ».
+- Chaque niveau n'est **fêté qu'une fois**. Le niveau déjà fêté est gardé, donc décocher puis recocher ne relance pas la célébration.
+- La pastille « +N XP » apparaît **en bas** de l'écran pour ne pas cacher les onglets. Les gains rapprochés s'additionnent.
+- Le cerveau en haut à gauche **ouvre Focus**. La personnalisation passe par le menu du thème (« Personnaliser… ») ou `⌘,` sur Mac.
+- Un thème bonus encore verrouillé est grisé dans tous les menus. S'il était choisi, Crème s'affiche à la place (Nuit en mode sombre).
+- Un thème bonus dupliqué devient un thème personnel, libre.
+- Avec `-inMemory`, ni le niveau ni le Pomodoro ne sont enregistrés : la démo ne débloque rien dans les vrais réglages.
+- La notification de fin n'est demandée qu'au premier démarrage d'un minuteur.
 
 ## Idées pour plus tard
 

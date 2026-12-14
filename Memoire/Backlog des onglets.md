@@ -13,7 +13,10 @@ Prochaine phase : améliorer chaque onglet avec les fonctionnalités dont tu as 
 - Tes besoins : …
 
 ## Focus ✅ (squelette)
-- Fait : avatar, Pomodoro, gains d'XP, titres, thèmes à débloquer.
+- Fait :
+  - avatar, Pomodoro (durées réglables, notification), gains d'XP du jour et sur 7 jours ;
+  - titres, évolution du cerveau, thèmes bonus, barème ;
+  - mini-minuteur dans la barre du haut, célébration de niveau.
 - Idées : statistiques de concentration par semaine, sons d'ambiance, lier une session à une tâche de Travail, défis.
 - Tes besoins : …
 
