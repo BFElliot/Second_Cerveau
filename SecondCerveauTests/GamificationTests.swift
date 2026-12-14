@@ -84,6 +84,17 @@ struct GamificationTests {
         #expect(Mood(vitality: 26) == .exhausted)
     }
 
+    @Test func themesBonusVerrouillesSelonLeNiveau() {
+        let themes = AppTheme.builtIns + AppTheme.bonus
+        #expect(ThemeLibrary.find(AppTheme.orID, in: themes, level: 9).id == AppTheme.cremeID)
+        #expect(ThemeLibrary.find(AppTheme.orID, in: themes, level: 10).id == AppTheme.orID)
+        let night = ThemeLibrary.resolve(mode: .system, themes: themes, slots: [], fixedID: nil,
+                                         lightID: nil, darkID: AppTheme.cosmosID, fallbackID: nil,
+                                         systemScheme: .dark, date: today, level: 3)
+        #expect(night.id == AppTheme.nuitID)
+        #expect(AppTheme.cosmos.duplicated(named: "Copie").requiredLevel == nil)
+    }
+
     @Test func lXPNeBaissePasQuandOnSeRelache() {
         // Un jour manqué fait baisser la vitalité, pas l'XP déjà gagnée.
         let rule = RuleSnapshot(startDay: day(-3), doneDays: [day(-3), day(-2)])

@@ -12,27 +12,31 @@ enum ThemePrefs {
 
 /// Accès aux thèmes disponibles (intégrés + créés par l'utilisateur).
 enum ThemeLibrary {
+    /// Thèmes intégrés, thèmes bonus (verrouillés ou non), puis thèmes personnels.
     static func all(_ stored: [StoredTheme]) -> [AppTheme] {
-        AppTheme.builtIns + stored.compactMap(\.theme).sorted { $0.name < $1.name }
+        AppTheme.builtIns + AppTheme.bonus + stored.compactMap(\.theme).sorted { $0.name < $1.name }
     }
 
-    static func find(_ id: UUID?, in themes: [AppTheme], fallback: AppTheme = .creme) -> AppTheme {
-        guard let id else { return fallback }
-        return themes.first { $0.id == id } ?? fallback
+    /// Un thème encore verrouillé au niveau `level` est remplacé par `fallback`.
+    static func find(_ id: UUID?, in themes: [AppTheme], fallback: AppTheme = .creme, level: Int = .max) -> AppTheme {
+        guard let id, let theme = themes.first(where: { $0.id == id }), !theme.isLocked(at: level) else { return fallback }
+        return theme
     }
 
     /// Choisit le thème à afficher selon le mode réglé.
     static func resolve(mode: ThemeMode, themes: [AppTheme], slots: [ThemeSlot],
                         fixedID: UUID?, lightID: UUID?, darkID: UUID?, fallbackID: UUID?,
-                        systemScheme: ColorScheme, date: Date) -> AppTheme {
+                        systemScheme: ColorScheme, date: Date, level: Int = .max) -> AppTheme {
         switch mode {
         case .fixed:
-            return find(fixedID, in: themes)
+            return find(fixedID, in: themes, level: level)
         case .system:
-            return systemScheme == .dark ? find(darkID, in: themes, fallback: .nuit) : find(lightID, in: themes)
+            return systemScheme == .dark
+                ? find(darkID, in: themes, fallback: .nuit, level: level)
+                : find(lightID, in: themes, level: level)
         case .schedule:
             let id = ThemeScheduler.activeThemeID(at: date, slots: slots, calendar: .app) ?? fallbackID
-            return find(id, in: themes)
+            return find(id, in: themes, level: level)
         }
     }
 }
@@ -48,6 +52,7 @@ struct ThemeHost<Content: View>: View {
     @AppStorage(ThemePrefs.dark) private var darkID = AppTheme.nuitID.uuidString
     @AppStorage(ThemePrefs.fallback) private var fallbackID = AppTheme.cremeID.uuidString
     @Environment(\.colorScheme) private var systemScheme
+    @Environment(GameCenter.self) private var game
     @ViewBuilder var content: Content
 
     private var mode: ThemeMode { ThemeMode(rawValue: modeRaw) ?? .fixed }
@@ -72,7 +77,8 @@ struct ThemeHost<Content: View>: View {
             darkID: UUID(uuidString: darkID),
             fallbackID: UUID(uuidString: fallbackID),
             systemScheme: systemScheme,
-            date: date)
+            date: date,
+            level: game.level)
         return content
             .environment(\.theme, theme)
             .fontDesign(theme.fontDesign.design)

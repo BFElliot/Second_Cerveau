@@ -107,11 +107,15 @@ struct AppTheme: Codable, Hashable, Identifiable {
     var fontDesign: FontDesignOption = .rounded
     var cardStyle: CardStyle = .frosted
     var isBuiltIn: Bool = false
+    /// Niveau à atteindre pour débloquer le thème (thèmes bonus). `nil` = toujours disponible.
+    var requiredLevel: Int? = nil
 
     var colorScheme: ColorScheme { isDark ? .dark : .light }
 
     /// Rayon secondaire (éléments à l'intérieur d'une carte).
     var innerRadius: Double { max(6, cornerRadius * 0.6) }
+
+    func isLocked(at level: Int) -> Bool { (requiredLevel ?? 0) > level }
 
     /// Copie modifiable d'un thème (nouvel identifiant).
     func duplicated(named newName: String) -> AppTheme {
@@ -119,6 +123,7 @@ struct AppTheme: Codable, Hashable, Identifiable {
         copy.id = UUID()
         copy.name = newName
         copy.isBuiltIn = false
+        copy.requiredLevel = nil
         return copy
     }
 }
@@ -263,6 +268,105 @@ extension AppTheme {
         isBuiltIn: true)
 
     static let builtIns: [AppTheme] = [.creme, .nuit, .sauge, .lavande, .terracotta, .ocean]
+}
+
+// MARK: - Thèmes bonus (débloqués en montant de niveau)
+
+extension AppTheme {
+    static let auroreID = UUID(uuidString: "6A1F7C2E-0000-4000-8000-000000000007")!
+    static let foretID = UUID(uuidString: "6A1F7C2E-0000-4000-8000-000000000008")!
+    static let orID = UUID(uuidString: "6A1F7C2E-0000-4000-8000-000000000009")!
+    static let cosmosID = UUID(uuidString: "6A1F7C2E-0000-4000-8000-00000000000A")!
+
+    /// Lever de soleil : rose poudré et pêche.
+    static let aurore = AppTheme(
+        id: auroreID, name: "Aurore", isDark: false,
+        palette: ThemePalette(
+            background: RGBA(hex: 0xF3E7E4),
+            glow: RGBA(hex: 0xFFF1E6),
+            card: RGBA(hex: 0xFFF8F4, alpha: 0.88),
+            cardBorder: RGBA(hex: 0xFFFFFF, alpha: 0.7),
+            field: RGBA(hex: 0xF6E9E4),
+            textPrimary: RGBA(hex: 0x2C1E24),
+            textSecondary: RGBA(hex: 0xA8919A),
+            accent: RGBA(hex: 0xC9577D),
+            onAccent: RGBA(hex: 0xFFFFFF),
+            success: RGBA(hex: 0x8DBF9A),
+            progress: RGBA(hex: 0xF29E6D),
+            highlight: RGBA(hex: 0xF08BA8),
+            warning: RGBA(hex: 0xF2C46D),
+            danger: RGBA(hex: 0xE0707A),
+            info: RGBA(hex: 0x7FA0E6),
+            special: RGBA(hex: 0xA77FE0)),
+        cornerRadius: 24, isBuiltIn: true, requiredLevel: 3)
+
+    /// Sous-bois sombre, vert mousse.
+    static let foret = AppTheme(
+        id: foretID, name: "Forêt", isDark: true,
+        palette: ThemePalette(
+            background: RGBA(hex: 0x111A15),
+            glow: RGBA(hex: 0x1D2D23),
+            card: RGBA(hex: 0x18241D, alpha: 0.92),
+            cardBorder: RGBA(hex: 0xFFFFFF, alpha: 0.06),
+            field: RGBA(hex: 0x213128),
+            textPrimary: RGBA(hex: 0xE4EEE6),
+            textSecondary: RGBA(hex: 0x7F9586),
+            accent: RGBA(hex: 0x9BCB8E),
+            onAccent: RGBA(hex: 0x111A15),
+            success: RGBA(hex: 0x7FC48A),
+            progress: RGBA(hex: 0xE0A465),
+            highlight: RGBA(hex: 0xE09A8E),
+            warning: RGBA(hex: 0xD9C466),
+            danger: RGBA(hex: 0xE07A6E),
+            info: RGBA(hex: 0x79A9D9),
+            special: RGBA(hex: 0xB49AE0)),
+        fontDesign: .standard, isBuiltIn: true, requiredLevel: 6)
+
+    /// Noir chaud et dorures, typographie serif.
+    static let or = AppTheme(
+        id: orID, name: "Or", isDark: true,
+        palette: ThemePalette(
+            background: RGBA(hex: 0x15130F),
+            glow: RGBA(hex: 0x2B2416),
+            card: RGBA(hex: 0x1F1B14, alpha: 0.94),
+            cardBorder: RGBA(hex: 0xE8C77A, alpha: 0.14),
+            field: RGBA(hex: 0x2A2419),
+            textPrimary: RGBA(hex: 0xF3E9D2),
+            textSecondary: RGBA(hex: 0x9C8F74),
+            accent: RGBA(hex: 0xE2BE6A),
+            onAccent: RGBA(hex: 0x15130F),
+            success: RGBA(hex: 0xA9C27A),
+            progress: RGBA(hex: 0xE8A55A),
+            highlight: RGBA(hex: 0xE69A84),
+            warning: RGBA(hex: 0xF0CC6A),
+            danger: RGBA(hex: 0xE07A66),
+            info: RGBA(hex: 0x8FB0D9),
+            special: RGBA(hex: 0xC9A0E8)),
+        cornerRadius: 18, fontDesign: .serif, isBuiltIn: true, requiredLevel: 10)
+
+    /// Espace profond, violet et néons doux.
+    static let cosmos = AppTheme(
+        id: cosmosID, name: "Cosmos", isDark: true,
+        palette: ThemePalette(
+            background: RGBA(hex: 0x0D0B1E),
+            glow: RGBA(hex: 0x2A1E55),
+            card: RGBA(hex: 0x171433, alpha: 0.9),
+            cardBorder: RGBA(hex: 0xFFFFFF, alpha: 0.08),
+            field: RGBA(hex: 0x221E44),
+            textPrimary: RGBA(hex: 0xEDE9FF),
+            textSecondary: RGBA(hex: 0x8E88B8),
+            accent: RGBA(hex: 0xB59CFF),
+            onAccent: RGBA(hex: 0x0D0B1E),
+            success: RGBA(hex: 0x7FD6B5),
+            progress: RGBA(hex: 0xFF9E7A),
+            highlight: RGBA(hex: 0xFF8FC8),
+            warning: RGBA(hex: 0xFFD36E),
+            danger: RGBA(hex: 0xFF7A8A),
+            info: RGBA(hex: 0x7FB8FF),
+            special: RGBA(hex: 0xB59CFF)),
+        cornerRadius: 24, isBuiltIn: true, requiredLevel: 15)
+
+    static let bonus: [AppTheme] = [.aurore, .foret, .or, .cosmos]
 }
 
 // MARK: - Environnement

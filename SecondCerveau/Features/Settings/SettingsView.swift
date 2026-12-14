@@ -39,6 +39,7 @@ struct PersonalizationView: View {
     @AppStorage(ThemePrefs.light) private var lightID = AppTheme.cremeID.uuidString
     @AppStorage(ThemePrefs.dark) private var darkID = AppTheme.nuitID.uuidString
     @AppStorage(ThemePrefs.fallback) private var fallbackID = AppTheme.cremeID.uuidString
+    @Environment(GameCenter.self) private var game
     @State private var editing: AppTheme?
 
     private var themes: [AppTheme] { ThemeLibrary.all(storedThemes) }
@@ -69,10 +70,10 @@ struct PersonalizationView: View {
             Card {
                 VStack(alignment: .leading, spacing: 14) {
                     CardHeader(title: "Mes thèmes", count: "\(themes.count)", onAdd: newTheme)
-                    SecondaryText("Les thèmes intégrés se dupliquent pour être modifiés ; tes thèmes se modifient directement.")
+                    SecondaryText("Les thèmes intégrés se dupliquent pour être modifiés ; tes thèmes se modifient directement. Les thèmes bonus se débloquent en montant de niveau (onglet Focus).")
                     VStack(spacing: 8) {
                         ForEach(themes) { item in
-                            ThemeLibraryRow(theme: item,
+                            ThemeLibraryRow(theme: item, isLocked: item.isLocked(at: game.level),
                                             onEdit: { editing = item.isBuiltIn ? item.duplicated(named: "\(item.name) perso") : item },
                                             onDelete: item.isBuiltIn ? nil : { delete(item) })
                         }
@@ -95,7 +96,7 @@ struct PersonalizationView: View {
         SecondaryText("Le thème change tout seul selon l'heure et les jours. La première plage qui correspond l'emporte ; en dehors des plages, le thème par défaut s'applique.")
         HStack(spacing: 6) {
             Image(systemName: "clock").font(.system(size: 11))
-            Text("En ce moment : \(ThemeLibrary.find(now ?? UUID(uuidString: fallbackID), in: themes).name)")
+            Text("En ce moment : \(ThemeLibrary.find(now ?? UUID(uuidString: fallbackID), in: themes, level: game.level).name)")
                 .font(.system(size: 12, weight: .medium))
         }
         .foregroundStyle(theme.palette.progress.color)
@@ -187,6 +188,7 @@ struct ThemeSwatch: View {
 
 private struct ThemeGrid: View {
     @Environment(\.theme) private var current
+    @Environment(GameCenter.self) private var game
     var themes: [AppTheme]
     var selectedID: UUID?
     var onSelect: (UUID) -> Void
@@ -194,15 +196,18 @@ private struct ThemeGrid: View {
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 10)], spacing: 10) {
             ForEach(themes) { item in
-                let selected = item.id == selectedID
+                let locked = item.isLocked(at: game.level)
+                let selected = item.id == selectedID && !locked
                 Button { onSelect(item.id) } label: {
                     VStack(alignment: .leading, spacing: 6) {
                         ThemeSwatch(theme: item)
+                            .overlay { if locked { LockedVeil(level: item.requiredLevel ?? 0) } }
                         HStack(spacing: 4) {
                             Text(item.name).font(.system(size: 12, weight: selected ? .semibold : .regular))
                             if item.isDark { Image(systemName: "moon.fill").font(.system(size: 8)) }
+                            if item.requiredLevel != nil && !locked { Image(systemName: "star.fill").font(.system(size: 8)) }
                         }
-                        .foregroundStyle(current.palette.textPrimary.color)
+                        .foregroundStyle(locked ? current.palette.textSecondary.color : current.palette.textPrimary.color)
                     }
                     .padding(6)
                     .background(
@@ -211,7 +216,25 @@ private struct ThemeGrid: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .disabled(locked)
+                .help(locked ? "Se débloque au niveau \(item.requiredLevel ?? 0)" : item.name)
             }
+        }
+    }
+}
+
+/// Voile posé sur la miniature d'un thème bonus encore verrouillé.
+struct LockedVeil: View {
+    var level: Int
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.black.opacity(0.45))
+            VStack(spacing: 2) {
+                Image(systemName: "lock.fill").font(.system(size: 12, weight: .semibold))
+                Text("Niveau \(level)").font(.system(size: 10, weight: .semibold))
+            }
+            .foregroundStyle(.white)
         }
     }
 }
@@ -237,15 +260,21 @@ private struct LabeledThemeRow: View {
 /// Menu de choix d'un thème, avec sa miniature.
 struct ThemePickerMenu: View {
     @Environment(\.theme) private var theme
+    @Environment(GameCenter.self) private var game
     var themes: [AppTheme]
     var selectedID: UUID?
     var onSelect: (UUID) -> Void
 
     var body: some View {
-        let selected = ThemeLibrary.find(selectedID, in: themes)
+        let selected = ThemeLibrary.find(selectedID, in: themes, level: game.level)
         Menu {
             ForEach(themes) { item in
-                Button(item.name) { onSelect(item.id) }
+                if item.isLocked(at: game.level) {
+                    Button("\(item.name) · niveau \(item.requiredLevel ?? 0)", systemImage: "lock.fill") {}
+                        .disabled(true)
+                } else {
+                    Button(item.name) { onSelect(item.id) }
+                }
             }
         } label: {
             HStack(spacing: 8) {
@@ -265,21 +294,25 @@ struct ThemePickerMenu: View {
 private struct ThemeLibraryRow: View {
     @Environment(\.theme) private var current
     var theme: AppTheme
+    var isLocked = false
     var onEdit: () -> Void
     var onDelete: (() -> Void)?
 
     var body: some View {
         HStack(spacing: 12) {
             ThemeSwatch(theme: theme, height: 40).frame(width: 64)
+                .overlay { if isLocked { LockedVeil(level: theme.requiredLevel ?? 0) } }
             VStack(alignment: .leading, spacing: 2) {
                 Text(theme.name).font(.system(size: 14, weight: .medium))
-                SecondaryText([theme.isBuiltIn ? "Intégré" : "Personnel",
+                SecondaryText([theme.requiredLevel.map { "Bonus niveau \($0)" } ?? (theme.isBuiltIn ? "Intégré" : "Personnel"),
                                theme.isDark ? "sombre" : "clair",
                                theme.fontDesign.label.lowercased()].joined(separator: " · "), size: 11)
             }
             Spacer()
             Button(theme.isBuiltIn ? "Dupliquer" : "Modifier", action: onEdit)
                 .buttonStyle(SoftButtonStyle())
+                .disabled(isLocked)
+                .opacity(isLocked ? 0.4 : 1)
             if let onDelete {
                 Button(role: .destructive, action: onDelete) {
                     Image(systemName: "trash").font(.system(size: 12))

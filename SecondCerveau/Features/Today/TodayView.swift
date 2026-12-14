@@ -161,6 +161,7 @@ private struct HeroCard: View {
                     .buttonStyle(.plain)
                 }
             }
+            LevelChip().padding(.top, 4)
         }
         .onChange(of: labelFocused) { _, focused in if !focused && editingLabel { commitLabel() } }
     }

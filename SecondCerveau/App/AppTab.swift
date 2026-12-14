@@ -2,13 +2,14 @@ import Foundation
 
 /// Les onglets de l'app, dans l'ordre de la barre en pilules.
 enum AppTab: String, CaseIterable, Identifiable {
-    case today, work, calendar, groceries, selfCare, fitness, notebook, brain, money, rules
+    case today, focus, work, calendar, groceries, selfCare, fitness, notebook, brain, money, rules
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .today: "Aujourd'hui"
+        case .focus: "Focus"
         case .work: "Travail"
         case .calendar: "Calendrier"
         case .groceries: "Courses"
@@ -24,6 +25,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .today: "sun.max"
+        case .focus: "brain.head.profile"
         case .work: "checklist"
         case .calendar: "calendar"
         case .groceries: "cart"
@@ -39,7 +41,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     /// Ce que l'onglet contiendra, affiché tant qu'il n'est pas construit.
     var plannedFeatures: [String] {
         switch self {
-        case .today, .work, .calendar, .rules: []
+        case .today, .focus, .work, .calendar, .rules: []
         case .groceries:
             ["Listes de courses datées avec quantités",
              "Repas de la semaine (petit-déj, déjeuner, dîner)",

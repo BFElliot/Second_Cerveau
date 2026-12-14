@@ -11,6 +11,8 @@ struct RootView: View {
 
 private struct RootContent: View {
     @Environment(\.theme) private var theme
+    @Environment(GameCenter.self) private var game
+    @Environment(PomodoroController.self) private var pomodoro
     @SceneStorage("selectedTab") private var tabRaw = AppTab.today.rawValue
     @State private var compact = false
     @State private var showSettings = false
@@ -33,25 +35,41 @@ private struct RootContent: View {
         .environment(\.isCompactLayout, compact)
         .environment(\.openTab, OpenTabAction { tabRaw = $0.rawValue })
         .onGeometryChange(for: Bool.self) { $0.size.width < 720 } action: { compact = $0 }
+        .background(GamificationMonitor())
+        .overlay(alignment: .bottom) {
+            XPToastView().padding(.bottom, 20)
+        }
+        .overlay { LevelUpOverlay() }
+        .animation(.snappy, value: game.toast?.id)
+        .animation(.snappy, value: game.levelUp?.id)
         .sheet(isPresented: $showSettings) {
             ThemeHost { SettingsView(isSheet: true) }
         }
         .onAppear(perform: applyLaunchArguments)
     }
 
-    /// Arguments de test : `-tab work` ouvre un onglet, `-settings` ouvre la personnalisation.
+    /// Arguments de test : `-tab work` ouvre un onglet, `-settings` ouvre la personnalisation,
+    /// `-pomodoro` démarre une session de Focus, `-levelup` montre la célébration de niveau.
     private func applyLaunchArguments() {
         let args = ProcessInfo.processInfo.arguments
         if let i = args.firstIndex(of: "-tab"), i + 1 < args.count, let tab = AppTab(rawValue: args[i + 1]) {
             tabRaw = tab.rawValue
         }
         if args.contains("-settings") { showSettings = true }
+        if args.contains("-pomodoro") && pomodoro.state.isIdle { pomodoro.start() }
+        if args.contains("-levelup") {
+            Task {
+                try? await Task.sleep(for: .seconds(1))
+                withAnimation(.snappy) { game.previewLevelUp() }
+            }
+        }
     }
 
     @ViewBuilder
     private func page(for tab: AppTab) -> some View {
         switch tab {
         case .today: TodayView()
+        case .focus: FocusView()
         case .work: WorkView()
         case .calendar: CalendarView()
         case .rules: RulesView()
@@ -72,8 +90,9 @@ private struct TopBar: View {
         Group {
             if compact {
                 VStack(spacing: 10) {
-                    HStack {
-                        AvatarButton(action: onOpenSettings)
+                    HStack(spacing: 8) {
+                        BrainBadge { selection = .focus }
+                        MiniTimer { selection = .focus }
                         Spacer()
                         ThemeQuickMenu(onCustomize: onOpenSettings)
                     }
@@ -82,7 +101,10 @@ private struct TopBar: View {
                 .padding(.horizontal, 14)
             } else {
                 HStack(spacing: 12) {
-                    AvatarButton(action: onOpenSettings)
+                    HStack(spacing: 8) {
+                        BrainBadge { selection = .focus }
+                        MiniTimer { selection = .focus }
+                    }
                     Spacer(minLength: 0)
                     ViewThatFits(in: .horizontal) {
                         PillTabBar(selection: $selection, scrolls: false)
@@ -172,48 +194,32 @@ private struct PillChrome: ViewModifier {
     }
 }
 
-/// Avatar rond (mini galets) qui ouvre les réglages.
-private struct AvatarButton: View {
-    @Environment(\.theme) private var theme
-    var action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            PebbleStack(segments: [
-                PebbleSegment(name: "a", color: theme.palette.success.color, progress: 1),
-                PebbleSegment(name: "b", color: theme.palette.highlight.color, progress: 1),
-                PebbleSegment(name: "c", color: theme.palette.progress.color, progress: 1),
-            ], width: 18)
-            .frame(width: 36, height: 36)
-            .background(Circle().fill(theme.palette.card.color))
-            .overlay(Circle().strokeBorder(theme.palette.cardBorder.color))
-        }
-        .buttonStyle(.plain)
-        .help("Réglages et personnalisation")
-        .accessibilityLabel("Réglages")
-    }
-}
-
 /// Changement rapide de thème depuis la barre du haut.
 private struct ThemeQuickMenu: View {
     @Environment(\.theme) private var theme
     @Query(sort: \StoredTheme.updatedAt) private var storedThemes: [StoredTheme]
     @AppStorage(ThemePrefs.mode) private var modeRaw = ThemeMode.fixed.rawValue
     @AppStorage(ThemePrefs.fixed) private var fixedID = AppTheme.cremeID.uuidString
+    @Environment(GameCenter.self) private var game
     var onCustomize: () -> Void
 
     var body: some View {
         Menu {
             Section("Thème") {
                 ForEach(ThemeLibrary.all(storedThemes)) { item in
-                    Button {
-                        fixedID = item.id.uuidString
-                        modeRaw = ThemeMode.fixed.rawValue
-                    } label: {
-                        if modeRaw == ThemeMode.fixed.rawValue && item.id == theme.id {
-                            Label(item.name, systemImage: "checkmark")
-                        } else {
-                            Text(item.name)
+                    if item.isLocked(at: game.level) {
+                        Button("\(item.name) · niveau \(item.requiredLevel ?? 0)", systemImage: "lock.fill") {}
+                            .disabled(true)
+                    } else {
+                        Button {
+                            fixedID = item.id.uuidString
+                            modeRaw = ThemeMode.fixed.rawValue
+                        } label: {
+                            if modeRaw == ThemeMode.fixed.rawValue && item.id == theme.id {
+                                Label(item.name, systemImage: "checkmark")
+                            } else {
+                                Text(item.name)
+                            }
                         }
                     }
                 }

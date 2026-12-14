@@ -96,6 +96,17 @@ enum DemoData {
         context.insert(log)
         context.insert(ReminderItem(title: "Prendre rendez-vous chez le dentiste"))
 
+        // Sessions de Focus des deux dernières semaines (aucune aujourd'hui)
+        let focusPerDay = [0, 2, 1, 3, 0, 2, 1, 2, 0, 3, 1, 2, 1, 2]
+        let labels = ["Projet principal", "Lecture", "Révisions", "Écriture"]
+        for (back, count) in focusPerDay.enumerated() where back > 0 {
+            for i in 0..<count {
+                let start = today.adding(days: -back).at(minute: 9 * 60 + i * 35)
+                context.insert(FocusSession(start: start, end: start.addingTimeInterval(25 * 60), minutes: 25,
+                                            label: labels[(back + i) % labels.count]))
+            }
+        }
+
         try? context.save()
     }
 }
