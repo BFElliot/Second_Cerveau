@@ -9,10 +9,11 @@ struct TodayView: View {
     @Query(sort: \TaskItem.createdAt) private var tasks: [TaskItem]
     @Query(sort: \RoutineItem.order) private var routines: [RoutineItem]
     @Query private var dayLogs: [DayLog]
+    @Query(sort: \DailyRule.order) private var rules: [DailyRule]
     @State private var day = Date.now.startOfDay
 
     var body: some View {
-        let stats = DayStats(day: day, tasks: tasks, routines: routines)
+        let stats = DayStats(day: day, tasks: tasks, routines: routines, rules: rules)
         PageScroll {
             HeroCard(day: day, stats: stats, log: dayLogs.first { $0.day.isSameDay(as: day) })
 
@@ -22,15 +23,16 @@ struct TodayView: View {
                           todayLabel: "Aujourd'hui",
                           onToday: { withAnimation(.snappy) { day = Date.now.startOfDay } })
             WeekStrip(selectedDay: $day,
-                      progress: { DayStats(day: $0, tasks: tasks, routines: routines).overall },
+                      progress: { DayStats(day: $0, tasks: tasks, routines: routines, rules: rules).overall },
                       caption: { d in dayLogs.first { $0.day.isSameDay(as: d) }?.label })
 
-            if routines.isEmpty && tasks.isEmpty {
+            if routines.isEmpty && tasks.isEmpty && rules.isEmpty {
                 EmptyDayCard()
             }
 
             AdaptiveColumns {
                 WorkSummaryCard(day: day, tasks: stats.dayTasks)
+                RulesTodayCard(day: day, rules: rules)
                 UpcomingCard()
             }
 
@@ -68,8 +70,9 @@ struct DayStats {
     var schedule: Part
     var trackers: Part
     var habits: Part
+    var rules: Part
 
-    init(day: Date, tasks: [TaskItem], routines: [RoutineItem]) {
+    init(day: Date, tasks: [TaskItem], routines: [RoutineItem], rules: [DailyRule] = []) {
         dayTasks = tasks.filter { $0.day?.isSameDay(as: day) == true }
         work = Part(done: dayTasks.filter(\.isDone).count, total: dayTasks.count)
         func part(_ kind: RoutineKind) -> Part {
@@ -79,9 +82,11 @@ struct DayStats {
         schedule = part(.schedule)
         trackers = part(.tracker)
         habits = part(.habit)
+        let result = RuleTracker(rules: rules.map(\.snapshot)).result(on: day)
+        self.rules = Part(done: result.done, total: result.total)
     }
 
-    var parts: [Part] { [work, schedule, trackers, habits] }
+    var parts: [Part] { [work, schedule, trackers, habits, rules] }
     var done: Int { parts.map(\.done).reduce(0, +) }
     var total: Int { parts.map(\.total).reduce(0, +) }
     /// `nil` quand rien n'est prévu ce jour-là.
@@ -108,6 +113,7 @@ private struct HeroCard: View {
             ("Habitudes", p.highlight.color, stats.habits),
             ("Travail", p.progress.color, stats.work),
             ("Suivis", p.warning.color, stats.trackers),
+            ("Règles", p.special.color, stats.rules),
         ]
         Card(padding: compact ? 20 : 28) {
             ViewThatFits(in: .horizontal) {
@@ -245,6 +251,64 @@ private struct UpcomingCard: View {
                             SecondaryText(event.start.isToday ? "Aujourd'hui" : "\(event.start.weekdayName) \(event.start.dayMonthShort)", size: 11)
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Règles du jour
+
+/// Règles du jour à cocher, avec le suivi des jours respectés.
+private struct RulesTodayCard: View {
+    @Environment(\.theme) private var theme
+    @Environment(\.openTab) private var openTab
+    var day: Date
+    var rules: [DailyRule]
+
+    var body: some View {
+        let tracker = RuleTracker(rules: rules.map(\.snapshot))
+        let result = tracker.result(on: day)
+        let streak = tracker.currentStreak()
+        let total = tracker.respectedDays()
+        Card {
+            VStack(alignment: .leading, spacing: 10) {
+                CardHeader(title: "Règles du jour", count: result.total == 0 ? nil : "\(result.done)/\(result.total)")
+                HStack(spacing: 10) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "flame.fill")
+                            .foregroundStyle(streak > 0 ? theme.palette.progress.color : theme.palette.textSecondary.opacity(0.4).color)
+                        Text("\(streak)").font(.system(size: 26, weight: .bold)).monospacedDigit()
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(streak > 1 ? "jours" : "jour").font(.system(size: 12, weight: .medium))
+                            SecondaryText("d'affilée", size: 10)
+                        }
+                    }
+                    Spacer()
+                    VStack(alignment: .trailing, spacing: 0) {
+                        Text("\(total)").font(.system(size: 18, weight: .semibold)).monospacedDigit()
+                        SecondaryText(total > 1 ? "jours respectés" : "jour respecté", size: 10)
+                    }
+                }
+                .padding(10)
+                .background(RoundedRectangle(cornerRadius: theme.innerRadius, style: .continuous).fill(theme.palette.field.color))
+
+                if rules.isEmpty {
+                    EmptyHint(text: "Définis tes règles journalières (objectifs à respecter chaque jour).")
+                    Button("Définir mes règles") { openTab(.rules) }.buttonStyle(SoftButtonStyle())
+                } else if result.total == 0 {
+                    EmptyHint(text: "Aucune règle ce jour-là.")
+                } else {
+                    if result.isRespected {
+                        Label("Journée respectée", systemImage: "checkmark.seal.fill")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(theme.palette.success.color)
+                    }
+                    RuleChecklist(day: day, rules: rules.filter { $0.applies(on: day) }, showMenu: false)
+                    Button("Ouvrir →") { openTab(.rules) }
+                        .buttonStyle(.plain)
+                        .font(.system(size: 12))
+                        .opacity(0.6)
                 }
             }
         }

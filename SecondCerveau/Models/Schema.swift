@@ -7,6 +7,7 @@ enum AppSchema {
         TaskItem.self,
         RoutineItem.self, RoutineLog.self, DayLog.self, ReminderItem.self,
         CalendarEvent.self,
+        DailyRule.self, RuleLog.self,
     ]
 
     static func makeContainer(inMemory: Bool = false) -> ModelContainer {

@@ -54,6 +54,7 @@ private struct RootContent: View {
         case .today: TodayView()
         case .work: WorkView()
         case .calendar: CalendarView()
+        case .rules: RulesView()
         default: ComingSoonView(tab: tab)
         }
     }

@@ -71,6 +71,22 @@ enum DemoData {
         trip.isHighlight = true
         context.insert(trip)
 
+        // Règles journalières, avec 3 semaines d'historique
+        let rules = [
+            DailyRule(title: "Pas de téléphone au lit", startDay: today.adding(days: -21), order: 0),
+            DailyRule(title: "10 000 pas", detail: "Marche ou sport", startDay: today.adding(days: -21), order: 1),
+            DailyRule(title: "Pas de sucre ajouté", startDay: today.adding(days: -21), order: 2),
+        ]
+        for (i, rule) in rules.enumerated() {
+            context.insert(rule)
+            for back in 1...21 {
+                // Quelques oublis il y a plus d'une semaine, série intacte ensuite.
+                let missed = back > 6 && (back + i * 5) % 6 == 0
+                if !missed { context.insert(RuleLog(day: today.adding(days: -back), rule: rule)) }
+            }
+        }
+        context.insert(RuleLog(day: today, rule: rules[0]))
+
         // Journée et rappel
         let log = DayLog(day: today)
         log.label = "Journée à la maison"

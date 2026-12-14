@@ -39,7 +39,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     /// Ce que l'onglet contiendra, affiché tant qu'il n'est pas construit.
     var plannedFeatures: [String] {
         switch self {
-        case .today, .work, .calendar: []
+        case .today, .work, .calendar, .rules: []
         case .groceries:
             ["Listes de courses datées avec quantités",
              "Repas de la semaine (petit-déj, déjeuner, dîner)",
@@ -64,9 +64,6 @@ enum AppTab: String, CaseIterable, Identifiable {
             ["Reste du mois, revenus et dépenses",
              "Factures mensuelles avec échéances",
              "Répartition par catégorie"]
-        case .rules:
-            ["Tes règles et principes personnels",
-             "À cocher chaque jour, avec série"]
         }
     }
 }

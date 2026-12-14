@@ -17,6 +17,8 @@ tags: [roadmap]
 
 - [x] Onglets Aujourd'hui, Travail, Calendrier
 - [x] Tests de la logique des plages horaires (10 tests)
+- [x] Passage en local uniquement (pas de synchro iCloud)
+- [x] Règles journalières + suivi des jours respectés sur Aujourd'hui (9 tests)
 
 ## En cours
 
@@ -30,6 +32,6 @@ tags: [roadmap]
 - [ ] Soins (routines, types de jour, produits)
 - [ ] Sport (objectif, journal, calendrier)
 - [ ] Budget (revenus, factures, catégories)
-- [ ] Règles
-- [ ] Synchro iCloud (Team ID Apple Developer requis)
+- [ ] Gamification (à présenter, fera évoluer les thèmes)
+- [ ] Synchro entre appareils (reportée)
 - [ ] Icône de l'app
