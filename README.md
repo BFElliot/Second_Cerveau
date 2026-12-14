@@ -1,12 +1,16 @@
 # Second Cerveau
 
-App personnelle d'organisation pour **Mac** et **iPhone**, écrite en SwiftUI : journée, tâches, calendrier, règles quotidiennes, Pomodoro, et bientôt notes, courses, soins, sport et budget. Ce que tu coches rapporte de l'**XP** et fait évoluer ton avatar, un petit cerveau. Tout reste **en local** sur l'appareil.
+App personnelle d'organisation pour **Mac** et **iPhone**, écrite en SwiftUI : journée, tâches, calendrier, règles quotidiennes, Pomodoro, courses et repas, soins, sport, et bientôt notes et budget. Ce que tu coches rapporte de l'**XP** et fait évoluer ton avatar, un petit cerveau. Tout reste **en local** sur l'appareil.
 
 ![Écran Aujourd'hui](docs/images/aujourdhui.jpg)
 
 | Focus et progression | Règles journalières | Thème « Nuit » | Sur iPhone |
 |---|---|---|---|
 | ![Focus](docs/images/focus.jpg) | ![Règles](docs/images/regles.jpg) | ![Thème Nuit](docs/images/theme-nuit.jpg) | ![iPhone](docs/images/iphone-focus.jpg) |
+
+| Courses | Soins | Sport | Suivi sportif | Séance sur iPhone |
+|---|---|---|---|---|
+| ![Courses](docs/images/courses.jpg) | ![Soins](docs/images/soins.jpg) | ![Sport](docs/images/sport.jpg) | ![Suivi](docs/images/sport-suivi.jpg) | ![Séance](docs/images/iphone-seance.jpg) |
 
 ## Fonctionnalités
 
@@ -17,9 +21,9 @@ App personnelle d'organisation pour **Mac** et **iPhone**, écrite en SwiftUI : 
 | **Travail** | ✅ | Tâches par jour ou par semaine, priorités, heure facultative, tâches en retard, 7 prochains jours |
 | **Calendrier** | ✅ | Grille du mois, détail du jour, temps forts du mois |
 | **Règles** | ✅ | Règles journalières personnelles en checklist, série de jours respectés, historique mensuel |
-| Courses | 🔜 | Listes de courses, repas de la semaine |
-| Soins | 🔜 | Routines matin / soir / cheveux, produits |
-| Sport | 🔜 | Objectif hebdomadaire, journal d'entraînement |
+| **Courses** | ✅ | Repas de la semaine (recettes ou aliments à la main), quantités selon le nombre de personnes, liste générée, stock de la maison déduit, historique des courses |
+| **Soins** | ✅ | Routines matin / soir / cheveux étape par étape (mode pas à pas), type de jour (exfoliation, rétinol…), produits avec niveau et badge « à racheter » |
+| **Sport** | ✅ | Planning avec jours de repos, modèles de séance, séance chronométrée avec saisie des séries, séances non effectuées, historique, séances libres, statistiques, évolution des performances, pas |
 | Carnet | 🔜 | Pages de notes, écriture manuscrite |
 | Cerveau | 🔜 | Capture rapide, notes liées, tags, recherche |
 | Budget | 🔜 | Revenus, factures, dépenses par catégorie |
@@ -30,7 +34,7 @@ App personnelle d'organisation pour **Mac** et **iPhone**, écrite en SwiftUI : 
 
 ### Gamification
 
-- **XP** : chaque règle, habitude, suivi, bloc du programme, tâche, objectif d'eau ou minute de Focus terminée rapporte de l'XP. Une journée de règles respectée et les séries de 7, 30, 100 et 365 jours donnent des bonus. L'XP est calculée à partir de ce qui est coché : décocher la retire, mais un jour difficile ne fait jamais perdre l'XP déjà gagnée.
+- **XP** : chaque règle, habitude, suivi, bloc du programme, tâche, objectif d'eau, minute de Focus, séance de sport, objectif de pas ou routine de soins complète rapporte de l'XP. Une journée de règles respectée et les séries de 7, 30, 100 et 365 jours donnent des bonus. L'XP est calculée à partir de ce qui est coché : décocher la retire, mais un jour difficile ne fait jamais perdre l'XP déjà gagnée.
 - **Niveaux et titres** : il faut 100 XP de plus à chaque niveau (niveau 2 = 100 XP, 5 = 1 000, 10 = 4 500). 11 titres, de « Neurone curieux » à « Cerveau cosmique ».
 - **Avatar** : le cerveau change de forme avec le niveau (Graine, Éveillé, Lumineux, Sage, Cosmique). Son expression suit la régularité des derniers jours : rayonnant, en forme, fatigué ou épuisé.
 - **Pomodoro** : 25 / 5 / 15 min par défaut, réglables. Le minuteur continue quand on change d'onglet ou qu'on ferme l'app, et une notification signale la fin. Un mini-minuteur reste visible dans la barre du haut.
@@ -100,6 +104,8 @@ make iphone-demo SIM="iPhone 16" ARGS="-tab rules"
 | `-settings` | Ouvre la personnalisation au lancement |
 | `-pomodoro` | Démarre une session de Focus au lancement |
 | `-levelup` | Affiche la célébration de passage de niveau, pour vérifier son rendu |
+| `-section <nom>` | Ouvre une section : Courses `week`, `list`, `recipes`, `stock`, `history` ; Sport `planning`, `templates`, `history`, `stats` |
+| `-sheet <nom>` | Ouvre une fiche : Soins `routine`, `cycle`, `guided` ; Sport `session`, `running`, `plan`, `steps`, `template` (avec `-section templates`) |
 
 Avec `-inMemory`, le niveau et l'état du Pomodoro ne sont pas enregistrés non plus. Les données d'exemple ne débloquent donc pas de thème bonus dans tes vrais réglages.
 
@@ -114,6 +120,9 @@ make test
 Les tests ([Swift Testing](https://developer.apple.com/xcode/swift-testing/)) couvrent la logique pure :
 - les plages horaires des thèmes et le verrouillage des thèmes bonus ;
 - le suivi des règles (séries, jours respectés, taux de réussite) ;
+- la liste de courses (quantités par personne, conversions d'unités, stock déduit) ;
+- le type de jour des soins et les étapes qui s'appliquent ;
+- le sport (séances non effectuées, jours de repos, statistiques par semaine, meilleures performances, chrono) ;
 - le calcul de l'XP, les niveaux, les titres et la vitalité de l'avatar ;
 - le minuteur Pomodoro. Les lignes `com.apple.linkd.autoShortcut` qui peuvent s'afficher pendant les tests sont des messages système sans conséquence.
 
@@ -141,6 +150,8 @@ Les données sont enregistrées **uniquement sur l'appareil**, avec SwiftData. I
 - **Mac** : `~/Library/Containers/com.ebourdet.SecondCerveau/Data/Library/Application Support/`. Pour repartir de zéro, quitte l'app et supprime ce dossier.
 - **iPhone / simulateur** : supprimer l'app efface ses données.
 
+Les pas sont saisis à la main pour l'instant (pas de lecture de l'app Santé).
+
 Le choix du thème, le dernier niveau atteint et l'état du Pomodoro sont propres à chaque appareil. Les thèmes créés, les plages horaires et les sessions de Focus sont stockés avec les autres données.
 
 ## Structure du projet
@@ -152,8 +163,8 @@ SecondCerveau/
   App/                   Point d'entrée, navigation, onglets
   DesignSystem/          Thèmes, plages horaires, composants, avatar cerveau
   Models/                Modèles SwiftData
-  Features/              Un dossier par onglet (Today, Focus, Work, Calendar, Rules, Settings…)
-  Support/               Dates, données d'exemple, suivi des règles, XP et niveaux, Pomodoro
+  Features/              Un dossier par onglet (Today, Focus, Work, Calendar, Groceries, SelfCare, Fitness, Rules, Settings…)
+  Support/               Logique pure : dates, règles, XP et niveaux, Pomodoro, courses, soins, sport ; données d'exemple
   Resources/             Icône et couleurs
 SecondCerveauTests/      Tests unitaires
 Memoire/                 Coffre Obsidian : mémoire du projet
