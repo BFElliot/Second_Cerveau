@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 /// Données d'exemple, chargées avec l'argument de lancement `-demo` ou depuis un écran vide.
-/// Jamais chargées automatiquement : avec la synchro iCloud, deux appareils les dupliqueraient.
+/// Jamais chargées automatiquement, pour ne pas mélanger exemples et vraies données.
 enum DemoData {
     static func seedIfEmpty(_ context: ModelContext) {
         let existing = (try? context.fetchCount(FetchDescriptor<RoutineItem>())) ?? 0

@@ -51,3 +51,22 @@ Format : date, décision, raison. Les plus récentes en bas.
 ## 2026-12-14 : interface en français
 
 - **Décision** (par défaut, à confirmer) : libellés en français, textes centralisés dans un String Catalog pour ajouter l'anglais plus tard (le bouton `EN` de la vidéo).
+
+## 2026-12-14 : projet en local uniquement (remplace « synchro iCloud »)
+
+- **Décision** : pas de synchro iCloud pour l'instant. Données SwiftData stockées sur chaque appareil (`cloudKitDatabase: .none`).
+- **Raison** : demande explicite, pour avancer sans compte Apple Developer payant.
+- **Conséquences** : badge « Local / Synchro » retiré de la barre du haut. Les modèles restent compatibles CloudKit (propriétés optionnelles ou avec valeur par défaut), donc une synchro pourra être ajoutée plus tard sans migration.
+
+## 2026-12-14 : onglet Règles = règles journalières personnelles
+
+- **Décision** : l'onglet **Règles** définit des objectifs quotidiens sous forme de checklist. Une journée est **respectée** quand toutes ses règles sont cochées. La page Aujourd'hui affiche le suivi (série en cours, nombre total de jours respectés).
+- Une règle ne compte qu'à partir du jour de sa création et jusqu'à son archivage, pour que l'historique ne change pas quand on ajoute ou retire une règle.
+
+## 2026-12-14 : thèmes figés jusqu'à la gamification
+
+- **Décision** : les thèmes restent tels quels. Ils seront revus avec la partie **gamification**, qui sera présentée plus tard.
+
+## 2026-12-14 : nom confirmé
+
+- **Décision** : « Second Cerveau » est conservé pour l'instant.

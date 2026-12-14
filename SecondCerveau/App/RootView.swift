@@ -75,7 +75,6 @@ private struct TopBar: View {
                         AvatarButton(action: onOpenSettings)
                         Spacer()
                         ThemeQuickMenu(onCustomize: onOpenSettings)
-                        SyncBadge()
                     }
                     PillTabBar(selection: $selection, scrolls: true)
                 }
@@ -91,7 +90,6 @@ private struct TopBar: View {
                     Spacer(minLength: 0)
                     HStack(spacing: 8) {
                         ThemeQuickMenu(onCustomize: onOpenSettings)
-                        SyncBadge()
                     }
                 }
                 .padding(.horizontal, 24)
@@ -244,22 +242,6 @@ private struct ThemeQuickMenu: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
-    }
-}
-
-/// État de la synchro : iCloud quand elle est activée, sinon données locales.
-private struct SyncBadge: View {
-    @Environment(\.theme) private var theme
-
-    var body: some View {
-        let cloud = AppSchema.isCloudSyncEnabled
-        HStack(spacing: 4) {
-            Image(systemName: cloud ? "icloud" : "internaldrive")
-                .font(.system(size: 10, weight: .semibold))
-            Text(cloud ? "Synchro" : "Local").font(.system(size: 11))
-        }
-        .foregroundStyle(theme.palette.textSecondary.color)
-        .help(cloud ? "Synchronisé avec iCloud" : "Données sur cet appareil uniquement : la synchro iCloud n'est pas encore activée")
     }
 }
 

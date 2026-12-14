@@ -12,7 +12,7 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
-    # Renseigner le Team ID Apple Developer pour activer iCloud et signer sur iPhone
+    # Team ID pour installer sur un iPhone (un compte Apple gratuit suffit) : voir README
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
 

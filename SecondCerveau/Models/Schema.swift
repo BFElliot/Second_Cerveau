@@ -9,22 +9,14 @@ enum AppSchema {
         CalendarEvent.self,
     ]
 
-    /// Synchro iCloud active seulement quand l'app est compilée avec CLOUD_SYNC
-    /// (Team ID + conteneur iCloud renseignés dans project.yml).
-    static var isCloudSyncEnabled: Bool {
-        #if CLOUD_SYNC
-        true
-        #else
-        false
-        #endif
-    }
-
     static func makeContainer(inMemory: Bool = false) -> ModelContainer {
         let schema = Schema(models)
         let config = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: inMemory,
-            cloudKitDatabase: isCloudSyncEnabled && !inMemory ? .automatic : .none)
+            // Données locales uniquement pour l'instant (voir Memoire/Décisions.md).
+            // Les modèles restent compatibles CloudKit pour une éventuelle synchro plus tard.
+            cloudKitDatabase: .none)
         do {
             return try ModelContainer(for: schema, configurations: config)
         } catch {

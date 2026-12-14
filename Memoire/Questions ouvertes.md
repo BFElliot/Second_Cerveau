@@ -4,17 +4,18 @@ tags: [questions]
 
 # Questions ouvertes
 
-## Tranchées le 2026-12-14 (voir [[Décisions]])
+## Tranchées (voir [[Décisions]])
 
-- [x] Technologie : SwiftUI natif + synchro iCloud
+- [x] Technologie : SwiftUI natif Mac + iPhone
+- [x] Synchro : **aucune pour l'instant**, projet en local
 - [x] Onglets : les 9 de la vidéo + espace « Cerveau »
-- [x] Esthétique : style de la vidéo + module Personnalisation (thèmes, plages horaires)
+- [x] Esthétique : style de la vidéo + Personnalisation (thèmes, plages horaires). Figée jusqu'à la gamification
 - [x] Navigation iPhone : pilules en haut, défilantes
+- [x] Rules : règles journalières, checklist, suivi des jours respectés sur Aujourd'hui
+- [x] Nom : « Second Cerveau »
 
 ## À trancher
 
-- [ ] **Compte Apple Developer** : Team ID à fournir pour activer iCloud et signer l'app sur l'iPhone
-- [ ] Contenu de l'onglet **Rules** (jamais montré dans la vidéo). Hypothèse de départ : liste de règles ou principes personnels, cochables chaque jour
-- [ ] Plages de personnalisation : seulement des heures ou jours de la semaine, ou aussi des **périodes de dates** (ex. thème de Noël du 1er au 31 décembre) ?
-- [ ] Langue : français par défaut, anglais plus tard ?
-- [ ] Nom définitif de l'app (nom de travail : « Second Cerveau »)
+- [ ] Dépôt GitHub **public ou privé** ? Les captures de l'app tierce (`Références/captures/01…09`) ne devraient pas être publiées
+- [ ] **Gamification** : à présenter (elle fera évoluer les thèmes)
+- [ ] Langue : français seulement, ou anglais plus tard ?
