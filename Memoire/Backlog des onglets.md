@@ -1,0 +1,64 @@
+---
+tags: [backlog, roadmap]
+---
+
+# Backlog des onglets
+
+Prochaine phase : améliorer chaque onglet avec les fonctionnalités dont tu as besoin. Pour chaque onglet : l'état actuel, les idées déjà relevées (vidéo, conception) et les points à gagner en XP ([[Gamification]]).
+**À compléter ensemble** : la ligne « Tes besoins » de chaque onglet.
+
+## Aujourd'hui ✅
+- Fait : héros avec galets, semaine, travail, règles du jour, à venir, programme, suivis, eau / humeur / énergie, rappels, habitudes, niveau et XP du jour.
+- Idées : réordonner ou masquer les cartes, résumé du soir, citation du jour.
+- Tes besoins : …
+
+## Focus ✅ (squelette)
+- Fait : avatar, Pomodoro, gains d'XP, titres, thèmes à débloquer.
+- Idées : statistiques de concentration par semaine, sons d'ambiance, lier une session à une tâche de Travail, défis.
+- Tes besoins : …
+
+## Travail ✅
+- Fait : jour / semaine, priorités, heure, en retard, 7 prochains jours.
+- Idées : projets ou étiquettes, sous-tâches, récurrence, glisser-déposer entre les jours.
+- XP : tâche faite (selon la priorité).
+- Tes besoins : …
+
+## Calendrier ✅
+- Fait : mois, détail du jour, temps forts.
+- Idées : vue semaine, événements récurrents, import du calendrier Apple (EventKit).
+- Tes besoins : …
+
+## Règles ✅
+- Fait : règles journalières, série, historique, archivage.
+- Idées : règles chiffrées (« 8 verres d'eau », « 30 min de lecture »), jours de repos autorisés.
+- XP : règle cochée, journée respectée, paliers de série.
+- Tes besoins : …
+
+## Courses 🔜
+- Idées (vidéo) : listes datées avec quantités, repas de la semaine (petit-déj / déjeuner / dîner), copier la semaine précédente.
+- XP possible : repas planifiés, liste terminée.
+- Tes besoins : …
+
+## Soins 🔜
+- Idées (vidéo) : routines matin / soir / cheveux étape par étape, type de jour (exfoliation, rétinol, récupération…), inventaire de produits, badge « à racheter », remplacement de produit.
+- XP possible : routine complète.
+- Tes besoins : …
+
+## Sport 🔜
+- Idées (vidéo) : objectif de séances par semaine, journal (activité, heure, durée, notes), calendrier des jours d'entraînement, statistiques (temps total, série, jours actifs, pas).
+- XP possible : séance faite, objectif hebdo atteint.
+- Tes besoins : …
+
+## Carnet 🔜
+- Idées (vidéo) : pages avec mise en forme (titres, gras, listes, couleurs), écriture manuscrite (crayon, marqueur, gomme ; PencilKit), images et pièces jointes.
+- Tes besoins : …
+
+## Cerveau 🔜
+- Idées : capture rapide, notes liées par `[[liens]]`, tags, recherche globale dans toute l'app.
+- XP possible : idée capturée, note reliée.
+- Tes besoins : …
+
+## Budget 🔜
+- Idées (vidéo) : reste du mois, revenus, factures mensuelles avec échéances, dépenses par catégorie, répartition.
+- XP possible : dépense notée, mois dans le budget.
+- Tes besoins : …

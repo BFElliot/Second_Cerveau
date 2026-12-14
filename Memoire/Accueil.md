@@ -14,6 +14,8 @@ Il est mis à jour à chaque action, et chaque action donne lieu à un commit gi
 - [[Décisions]] : journal des choix (techno, design, périmètre)
 - [[Questions ouvertes]] : ce qui reste à trancher
 - [[Roadmap]] : étapes prévues
+- [[Gamification]] : XP, niveaux, titres, avatar, Focus
+- [[Backlog des onglets]] : améliorations prévues, onglet par onglet
 - `Journal/` : une note par jour avec le détail des actions
 
 ## Tester l'app

@@ -16,6 +16,10 @@ tags: [questions]
 
 ## À trancher
 
-- [ ] Dépôt GitHub **public ou privé** ? Les captures de l'app tierce (`Références/captures/01…09`) ne devraient pas être publiées
-- [ ] **Gamification** : à présenter (elle fera évoluer les thèmes)
+- [x] Dépôt GitHub : **public**, historique nettoyé
+- [x] Gamification v1 : voir [[Gamification]]
+
+## À trancher (suite)
+
+- [ ] « Tes besoins » pour chaque onglet : voir [[Backlog des onglets]]
 - [ ] Langue : français seulement, ou anglais plus tard ?

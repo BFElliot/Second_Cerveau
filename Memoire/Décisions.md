@@ -80,3 +80,10 @@ Format : date, décision, raison. Les plus récentes en bas.
   - les commits utilisent l'adresse **noreply de GitHub** au lieu de l'e-mail 42, et ce dépôt est configuré pour la garder ;
   - les commits nettoyés sont rattachés au commit initial de GitHub : l'envoi est un simple ajout, sans écrasement.
 - Sauvegarde de l'historique d'avant nettoyage : bundle git local, hors du dépôt.
+
+## 2026-12-14 : gamification v1
+
+- **Décision** : XP, niveaux, titres, avatar **cerveau évolutif**, onglet **Focus** (avatar + Pomodoro), **thèmes bonus** débloqués par niveau. Détail : [[Gamification]].
+- **Pas de temps d'écran** pour l'instant : l'API d'Apple ne marche que sur iPhone, exige un compte payant et une approbation d'Apple.
+- L'XP ne se perd jamais ; ce qui va moins bien fait baisser l'**état** de l'avatar.
+- L'XP est **calculée à partir des données** (pas de journal d'XP séparé) : cohérente quand on décoche, sans triche possible.
