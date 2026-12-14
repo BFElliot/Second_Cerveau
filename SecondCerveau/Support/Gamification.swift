@@ -6,7 +6,7 @@ import Foundation
 // MARK: - Sources d'XP
 
 enum XPSource: String, CaseIterable, Identifiable, Codable {
-    case rule, ruleDay, ruleStreak, habit, tracker, schedule, task, water, focus
+    case rule, ruleDay, ruleStreak, habit, tracker, schedule, task, water, focus, workout, steps, care
 
     var id: String { rawValue }
 
@@ -21,6 +21,9 @@ enum XPSource: String, CaseIterable, Identifiable, Codable {
         case .task: "Tâches"
         case .water: "Objectif d'eau"
         case .focus: "Focus"
+        case .workout: "Séances de sport"
+        case .steps: "Objectif de pas"
+        case .care: "Routines de soins"
         }
     }
 
@@ -35,6 +38,9 @@ enum XPSource: String, CaseIterable, Identifiable, Codable {
         case .task: "checklist"
         case .water: "drop.fill"
         case .focus: "timer"
+        case .workout: "dumbbell"
+        case .steps: "figure.walk"
+        case .care: "sparkles"
         }
     }
 }
@@ -48,6 +54,9 @@ enum XPRules {
     static let schedule = 4
     static let water = 10
     static let focusPerMinute = 1
+    static let workout = 30
+    static let stepGoal = 10
+    static let careRoutine = 10
     static let streakMilestones: [(days: Int, xp: Int)] = [(7, 100), (30, 300), (100, 1000), (365, 3000)]
 
     static func task(_ priority: TaskPriority) -> Int {
@@ -77,6 +86,9 @@ enum XPRules {
         ("Tâche faite (selon la priorité)", "+5 à +15"),
         ("Objectif d'eau atteint", "+\(water)"),
         ("Minute de Focus terminée", "+\(focusPerMinute)"),
+        ("Séance de sport terminée", "+\(workout)"),
+        ("Objectif de pas atteint", "+\(stepGoal)"),
+        ("Routine de soins complète", "+\(careRoutine)"),
     ]
 }
 
@@ -231,6 +243,11 @@ struct GameInput {
     var tasksDone: [(day: Date, priority: TaskPriority)] = []
     var waterGoalDays: [Date] = []
     var focusSessions: [(day: Date, minutes: Int)] = []
+    /// Jours des séances de sport terminées (une entrée par séance).
+    var workoutsDone: [Date] = []
+    var stepGoalDays: [Date] = []
+    /// Une entrée par routine de soins entièrement faite, par jour.
+    var careRoutinesDone: [Date] = []
 }
 
 struct XPEvent: Equatable {
@@ -308,6 +325,15 @@ enum XPCalculator {
         }
         for session in input.focusSessions where session.minutes > 0 {
             events.append(XPEvent(day: session.day.startOfDay, source: .focus, amount: session.minutes * XPRules.focusPerMinute))
+        }
+        for day in input.workoutsDone where day.startOfDay <= end {
+            events.append(XPEvent(day: day.startOfDay, source: .workout, amount: XPRules.workout))
+        }
+        for day in input.stepGoalDays where day.startOfDay <= end {
+            events.append(XPEvent(day: day.startOfDay, source: .steps, amount: XPRules.stepGoal))
+        }
+        for day in input.careRoutinesDone where day.startOfDay <= end {
+            events.append(XPEvent(day: day.startOfDay, source: .care, amount: XPRules.careRoutine))
         }
         return events
     }

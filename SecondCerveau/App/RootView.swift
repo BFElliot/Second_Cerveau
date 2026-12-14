@@ -74,6 +74,7 @@ private struct RootContent: View {
         case .calendar: CalendarView()
         case .groceries: GroceriesView()
         case .selfCare: SelfCareView()
+        case .fitness: FitnessView()
         case .rules: RulesView()
         default: ComingSoonView(tab: tab)
         }

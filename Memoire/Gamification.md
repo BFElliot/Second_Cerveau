@@ -29,8 +29,11 @@ Décisions liées : [[Décisions]] (2026-12-14, gamification). Suite par onglet 
 | Tâche faite (priorité aucune / basse / moyenne / haute) | 5 / 8 / 12 / 15 |
 | Objectif d'eau du jour atteint | 10 |
 | Session Focus terminée | 1 par minute de concentration (25 min = 25 XP) |
+| Séance de sport terminée | 30 |
+| Objectif de pas du jour atteint | 10 |
+| Routine de soins complète (toutes les étapes prévues ce jour-là) | 10 |
 
-À venir avec les onglets (voir [[Backlog des onglets]]) : séance de sport, routine de soins complète, repas planifiés, note capturée dans Cerveau, budget respecté…
+À venir avec les onglets (voir [[Backlog des onglets]]) : repas planifiés, note capturée dans Cerveau, budget respecté…
 
 ## Niveaux
 

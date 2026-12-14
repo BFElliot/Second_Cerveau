@@ -17,6 +17,13 @@ struct GamificationMonitor: View {
     @Query private var tasks: [TaskItem]
     @Query private var dayLogs: [DayLog]
     @Query private var sessions: [FocusSession]
+    @Query private var workouts: [WorkoutSession]
+    @Query private var stepLogs: [StepLog]
+    @Query(sort: \FitnessSettings.createdAt) private var fitnessSettings: [FitnessSettings]
+    @Query private var careRoutines: [CareRoutine]
+    @Query private var careTypes: [CareDayType]
+    @Query private var careOverrides: [CareDayOverride]
+    @Query private var careLogs: [CareStepLog]
 
     var body: some View {
         TimelineView(.everyMinute) { timeline in
@@ -34,9 +41,13 @@ struct GamificationMonitor: View {
 
     private func currentSummary(at date: Date) -> GameSummary {
         // Les journaux sont lus via les relations ; leur nombre force le recalcul quand on coche.
-        _ = ruleLogs.count + routineLogs.count
+        _ = ruleLogs.count + routineLogs.count + careLogs.count
         let input = GameInput.build(rules: rules, routines: routines, tasks: tasks,
-                                    dayLogs: dayLogs, sessions: sessions, today: date)
+                                    dayLogs: dayLogs, sessions: sessions,
+                                    workouts: workouts, stepLogs: stepLogs,
+                                    stepGoal: fitnessSettings.first?.stepGoal ?? 10_000,
+                                    careRoutines: careRoutines, careTypes: careTypes, careOverrides: careOverrides,
+                                    today: date)
         return XPCalculator.summary(input, today: date)
     }
 

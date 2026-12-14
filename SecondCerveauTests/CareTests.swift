@@ -40,6 +40,21 @@ struct CareTests {
         #expect(!CarePlanner.isComplete(applicableDone: [true, false]))
         #expect(!CarePlanner.isComplete(applicableDone: []))
     }
+
+    @Test func routineFaiteEnEntier() {
+        let tue = monday.adding(days: 1)
+        // Base tous les jours, + exfoliant seulement les jours « exfoliation » (lundi).
+        let routine = CareRoutineSnapshot(weekdaysMask: WeekdayMask.everyDay, steps: [
+            ([], [monday, tue, monday.adding(days: 2)]),
+            ([exfo], [tue]),
+        ])
+        // Lundi : l'exfoliant manque. Mardi : seule la base compte. Mercredi : base faite.
+        let days = CarePlanner.completedDays(routine, types: types, choices: [])
+        #expect(days == [tue, monday.adding(days: 2)])
+        // Lundi choisi en « jour classique » : la base suffit.
+        let classic = CarePlanner.completedDays(routine, types: types, choices: [CareDayChoice(day: monday, typeID: nil)])
+        #expect(classic.first == monday)
+    }
 }
 
 private extension Date {

@@ -62,12 +62,28 @@ Prochaine phase : améliorer chaque onglet avec les fonctionnalités dont tu as 
   - produits par catégorie, avec niveau (4 barres) ;
   - badge « à racheter » automatique quand le produit est presque vide ;
   - ajout d'un produit à la liste de courses.
+- XP : routine de soins complète +10 (toutes les étapes prévues ce jour-là).
 - À peaufiner : remplacement d'un produit (ancien → nouveau), date d'expiration après ouverture, photos de produits, historique de régularité par routine.
 
-## Sport 🔜
-- Idées (vidéo) : objectif de séances par semaine, journal (activité, heure, durée, notes), calendrier des jours d'entraînement, statistiques (temps total, série, jours actifs, pas).
-- XP possible : séance faite, objectif hebdo atteint.
-- Tes besoins : …
+## Sport ✅ (base)
+- Tes besoins (2026-12-14) :
+  - suivi de l'activité globale : statistiques et évolution des performances ;
+  - modèles de séance : nom, exercices, temps ou charge, séries, répétitions ;
+  - séances planifiées sur des jours précis ; page de séance avec chronomètre, saisie des performances, « Terminer la séance » ;
+  - séance prévue non validée → « non effectuée » une fois le jour passé ;
+  - jours de repos visibles dans le planning ;
+  - nombre de pas quotidien ;
+  - historique des séances, plus des séances libres (depuis un modèle ou vierges).
+- Fait :
+  - sections Planning / Modèles / Historique / Suivi, réglages (jours de repos, objectif de séances, objectif de pas) ;
+  - planning de la semaine : séances avec état (prévue, en cours, faite, non effectuée), jours de repos habituels et ponctuels ;
+  - « Planifier » : un modèle sur plusieurs jours, répété jusqu'à 12 semaines ;
+  - page de séance : chrono avec pause, séries à cocher (répétitions × charge, durée ou répétitions), minuteur de repos automatique, rappel de la dernière performance, ajout d'exercices et de séries, durée saisie à la main pour une séance passée ;
+  - historique par mois avec filtres, séance libre vierge ou depuis un modèle ;
+  - suivi : chiffres clés, séances par semaine, pas sur 14 jours, courbe de la meilleure série par exercice (record, progrès), répartition sur 30 jours ;
+  - pas saisis à la main.
+- XP : séance terminée +30, objectif de pas +10.
+- À peaufiner : pas automatiques depuis Santé (HealthKit, iPhone seulement), notification de fin de repos, superséries, calcul du 1RM, export.
 
 ## Carnet 🔜
 - Idées (vidéo) : pages avec mise en forme (titres, gras, listes, couleurs), écriture manuscrite (crayon, marqueur, gomme ; PencilKit), images et pièces jointes.

@@ -98,7 +98,10 @@ extension GameCenter {
 extension GameInput {
     /// Rassemble, depuis la base, tout ce qui rapporte de l'XP.
     static func build(rules: [DailyRule], routines: [RoutineItem], tasks: [TaskItem],
-                      dayLogs: [DayLog], sessions: [FocusSession], today: Date = .now) -> GameInput {
+                      dayLogs: [DayLog], sessions: [FocusSession],
+                      workouts: [WorkoutSession] = [], stepLogs: [StepLog] = [], stepGoal: Int = 10_000,
+                      careRoutines: [CareRoutine] = [], careTypes: [CareDayType] = [], careOverrides: [CareDayOverride] = [],
+                      today: Date = .now) -> GameInput {
         var input = GameInput()
         input.rules = rules.map(\.snapshot)
         for item in routines {
@@ -111,6 +114,16 @@ extension GameInput {
         input.tasksDone = tasks.filter(\.isDone).map { ($0.completedAt ?? $0.day ?? $0.createdAt, $0.priority) }
         input.waterGoalDays = dayLogs.filter { $0.waterGoal > 0 && $0.water >= $0.waterGoal }.map(\.day)
         input.focusSessions = sessions.map { ($0.day, $0.minutes) }
+        input.workoutsDone = workouts.filter { $0.status == .done }.map(\.day)
+        input.stepGoalDays = stepLogs.filter { stepGoal > 0 && $0.steps >= stepGoal }.map(\.day)
+        let types = careTypes.map(\.snapshot)
+        let choices = careOverrides.map(\.choice)
+        input.careRoutinesDone = careRoutines.flatMap { routine in
+            let snapshot = CareRoutineSnapshot(weekdaysMask: routine.weekdaysMask, steps: routine.sortedSteps.map { step in
+                (step.dayTypeIDs, (step.logs ?? []).map(\.day))
+            })
+            return CarePlanner.completedDays(snapshot, types: types, choices: choices)
+        }
         return input
     }
 }

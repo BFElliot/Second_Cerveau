@@ -10,6 +10,12 @@ struct CareDayTypeSnapshot: Equatable {
     var order: Int
 }
 
+/// Copie figée d'une routine, pour savoir quels jours elle a été faite en entier.
+struct CareRoutineSnapshot {
+    var weekdaysMask: Int
+    var steps: [(filter: Set<UUID>, doneDays: [Date])]
+}
+
 /// Choix fait pour un jour précis : un type, ou explicitement aucun.
 struct CareDayChoice: Equatable {
     var day: Date
@@ -38,6 +44,18 @@ enum CarePlanner {
     /// Une routine est terminée quand toutes ses étapes applicables sont cochées (et qu'il y en a au moins une).
     static func isComplete(applicableDone: [Bool]) -> Bool {
         !applicableDone.isEmpty && applicableDone.allSatisfy { $0 }
+    }
+
+    /// Jours où la routine a été faite en entier (toutes les étapes prévues ce jour-là, selon son type).
+    static func completedDays(_ routine: CareRoutineSnapshot, types: [CareDayTypeSnapshot],
+                              choices: [CareDayChoice]) -> [Date] {
+        let candidates = Set(routine.steps.flatMap(\.doneDays).map(\.startOfDay))
+        return candidates.sorted().filter { day in
+            guard WeekdayMask.contains(routine.weekdaysMask, weekday: day.weekday) else { return false }
+            let dayType = dayTypeID(on: day, types: types, choices: choices)
+            let applicable = routine.steps.filter { stepApplies(filter: $0.filter, dayType: dayType) }
+            return isComplete(applicableDone: applicable.map { step in step.doneDays.contains { $0.isSameDay(as: day) } })
+        }
     }
 
     /// Jours du cycle réclamés par plusieurs types (le premier l'emporte).

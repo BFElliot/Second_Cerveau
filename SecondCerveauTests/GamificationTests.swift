@@ -48,6 +48,18 @@ struct GamificationTests {
         #expect(s.last7Days[5] == 4)
     }
 
+    @Test func xpDuSportEtDesSoins() {
+        var input = GameInput()
+        input.workoutsDone = [day(-2), day(0)]
+        input.stepGoalDays = [day(-1), day(0), day(3)]   // un jour futur ne compte pas
+        input.careRoutinesDone = [day(0), day(0)]
+        let s = XPCalculator.summary(input, today: today)
+        #expect(s.totalXP == 2 * XPRules.workout + 2 * XPRules.stepGoal + 2 * XPRules.careRoutine)
+        #expect(s.todayBySource[.workout] == XPRules.workout)
+        #expect(s.todayBySource[.steps] == XPRules.stepGoal)
+        #expect(s.todayBySource[.care] == 2 * XPRules.careRoutine)
+    }
+
     @Test func xpDesReglesAvecBonusDeJournee() {
         // Deux règles depuis 2 jours : hier tout coché (2×10 + 30), aujourd'hui une seule (10).
         let a = RuleSnapshot(startDay: day(-1), doneDays: [day(-1), day(0)])

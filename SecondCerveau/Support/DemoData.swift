@@ -109,6 +109,7 @@ enum DemoData {
 
         seedGroceries(context, today: today)
         seedSelfCare(context, today: today)
+        seedFitness(context, today: today)
 
         try? context.save()
     }
