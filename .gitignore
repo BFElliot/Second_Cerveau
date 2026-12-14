@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Vidéo de référence (binaire lourd, contenu tiers) : voir Memoire/Décisions.md
+video modele/
+
+# Obsidian : état local de l'interface
+Memoire/.obsidian/workspace.json
+Memoire/.obsidian/workspace-mobile.json
+Memoire/.obsidian/cache
+Memoire/.trash/
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+.swiftpm/
