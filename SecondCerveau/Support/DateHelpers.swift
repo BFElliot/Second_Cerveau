@@ -108,4 +108,9 @@ struct WeekdayMask {
     static let mondayFirst: [(weekday: Int, letter: String)] = [
         (2, "L"), (3, "M"), (4, "M"), (5, "J"), (6, "V"), (7, "S"), (1, "D")
     ]
+
+    /// Nom abrégé d'un jour (1 = dimanche) : « lun. ».
+    static func name(_ weekday: Int) -> String {
+        ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][(weekday - 1 + 7) % 7]
+    }
 }

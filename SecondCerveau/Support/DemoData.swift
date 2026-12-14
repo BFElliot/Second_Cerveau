@@ -108,8 +108,82 @@ enum DemoData {
         }
 
         seedGroceries(context, today: today)
+        seedSelfCare(context, today: today)
 
         try? context.save()
+    }
+
+    // MARK: Soins
+
+    private static func seedSelfCare(_ context: ModelContext, today: Date) {
+        func mask(_ weekdays: [Int]) -> Int { weekdays.reduce(0) { $0 | (1 << ($1 - 1)) } }
+        let exfo = CareDayType(name: "Exfoliation", color: .progress, weekdaysMask: mask([2, 5]),
+                               notes: "Exfoliant le soir, pas de rétinol.", order: 0)
+        let retinol = CareDayType(name: "Rétinol", color: .special, weekdaysMask: mask([3, 6]),
+                                  notes: "Rétinol le soir, crème bien nourrissante.", order: 1)
+        let recovery = CareDayType(name: "Récupération", color: .success, weekdaysMask: mask([4, 7, 1]),
+                                   notes: "Peau au repos : hydratation et baume réparateur.", order: 2)
+        let mask_ = CareDayType(name: "Masque", color: .info, notes: "Masque hydratant 15 min.", order: 3)
+        [exfo, retinol, recovery, mask_].forEach(context.insert)
+
+        func product(_ name: String, _ brand: String = "", _ category: CareProductCategory = .face,
+                     _ level: ProductLevel = .opened, restock: Bool = false) -> CareProduct {
+            let p = CareProduct(name: name, brand: brand, category: category, level: level)
+            p.needsRestock = restock
+            if level != .full { p.openedAt = today.adding(days: -40) }
+            context.insert(p)
+            return p
+        }
+        let cleanser = product("Nettoyant doux")
+        let vitaminC = product("Sérum vitamine C", "", .face, .low)
+        let cream = product("Crème hydratante")
+        let spf = product("Écran solaire SPF 50")
+        let aha = product("Exfoliant AHA", "", .face, .full)
+        let retinolSerum = product("Sérum rétinol 0,2 %")
+        let balm = product("Baume réparateur")
+        let shampoo = product("Shampoing doux", "", .hair, .empty)
+        let hairMask = product("Masque cheveux", "", .hair, .opened, restock: true)
+        let oil = product("Huile pour les pointes", "", .hair)
+        _ = product("Lait corps", "", .body, .full)
+
+        func routine(_ name: String, _ kind: CareRoutineKind, order: Int, weekdays: Int = WeekdayMask.everyDay,
+                     _ steps: [(String, String, Int, CareProduct?, [CareDayType])]) -> CareRoutine {
+            let r = CareRoutine(name: name, kind: kind, order: order)
+            r.weekdaysMask = weekdays
+            context.insert(r)
+            for (i, s) in steps.enumerated() {
+                let step = CareStep(title: s.0, detail: s.1, order: i, minutes: s.2)
+                context.insert(step)
+                step.product = s.3
+                step.dayTypeIDs = Set(s.4.map(\.typeID))
+                step.routine = r
+            }
+            return r
+        }
+        let morning = routine("Routine du matin", .morning, order: 0, [
+            ("Nettoyant doux", "Eau tiède, 30 secondes", 1, cleanser, []),
+            ("Sérum vitamine C", "3 gouttes", 0, vitaminC, []),
+            ("Crème hydratante", "", 0, cream, []),
+            ("Écran solaire", "Même par temps gris", 0, spf, []),
+        ])
+        _ = routine("Routine du soir", .evening, order: 1, [
+            ("Démaquillage et nettoyant", "", 2, cleanser, []),
+            ("Exfoliant AHA", "Laisser agir, ne pas rincer", 0, aha, [exfo]),
+            ("Sérum rétinol", "Une noisette, éviter le contour des yeux", 0, retinolSerum, [retinol]),
+            ("Masque hydratant", "", 15, nil, [mask_]),
+            ("Baume réparateur", "Couche épaisse", 0, balm, [recovery]),
+            ("Crème hydratante", "", 0, cream, []),
+        ])
+        _ = routine("Cheveux", .hair, order: 2, weekdays: mask([2, 5]), [
+            ("Shampoing", "Deux fois, sur les racines", 0, shampoo, []),
+            ("Masque cheveux", "Sur les longueurs", 5, hairMask, []),
+            ("Huile sur les pointes", "Sur cheveux essorés", 0, oil, []),
+        ])
+        // Matin d'aujourd'hui commencé, et quelques jours passés cochés
+        for (i, step) in morning.sortedSteps.enumerated() {
+            if i < 2 { context.insert(CareStepLog(day: today, step: step)) }
+            for back in 1...5 { context.insert(CareStepLog(day: today.adding(days: -back), step: step)) }
+        }
     }
 
     // MARK: Courses

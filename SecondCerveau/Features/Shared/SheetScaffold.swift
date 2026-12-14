@@ -70,6 +70,8 @@ struct FieldLabel: View {
 struct WeekdayPicker: View {
     @Environment(\.theme) private var theme
     @Binding var mask: Int
+    /// Autorise à ne garder aucun jour.
+    var allowsEmpty = false
 
     var body: some View {
         HStack(spacing: 6) {
@@ -77,7 +79,7 @@ struct WeekdayPicker: View {
                 let on = WeekdayMask.contains(mask, weekday: day.weekday)
                 Button {
                     let next = WeekdayMask.toggled(mask, weekday: day.weekday)
-                    if next != 0 { mask = next }
+                    if next != 0 || allowsEmpty { mask = next }
                 } label: {
                     Text(day.letter)
                         .font(.system(size: 12, weight: .semibold))

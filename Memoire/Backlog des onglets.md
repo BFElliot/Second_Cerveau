@@ -50,10 +50,19 @@ Prochaine phase : améliorer chaque onglet avec les fonctionnalités dont tu as 
   - « Terminer les courses », avec ajout des achats au stock en option.
 - À peaufiner : catégories de rayon, partage de la liste, stock qui baisse quand un repas est cuisiné, unités par produit.
 
-## Soins 🔜
-- Idées (vidéo) : routines matin / soir / cheveux étape par étape, type de jour (exfoliation, rétinol, récupération…), inventaire de produits, badge « à racheter », remplacement de produit.
-- XP possible : routine complète.
-- Tes besoins : …
+## Soins ✅ (base)
+- Tes besoins (2026-12-14) : les trois fonctionnalités annoncées :
+  - routines matin / soir / cheveux étape par étape ;
+  - type de jour ;
+  - inventaire avec badge « à racheter ».
+- Fait :
+  - routines numérotées, mode pas à pas avec minuteur ;
+  - étapes réservées à certains types de jour ;
+  - cycle de la semaine, et type modifiable pour un jour précis ;
+  - produits par catégorie, avec niveau (4 barres) ;
+  - badge « à racheter » automatique quand le produit est presque vide ;
+  - ajout d'un produit à la liste de courses.
+- À peaufiner : remplacement d'un produit (ancien → nouveau), date d'expiration après ouverture, photos de produits, historique de régularité par routine.
 
 ## Sport 🔜
 - Idées (vidéo) : objectif de séances par semaine, journal (activité, heure, durée, notes), calendrier des jours d'entraînement, statistiques (temps total, série, jours actifs, pas).

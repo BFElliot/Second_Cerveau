@@ -11,6 +11,7 @@ enum AppSchema {
         FocusSession.self,
         Recipe.self, RecipeIngredient.self, PlannedMeal.self, MealItem.self, PantryItem.self,
         GroceryWeek.self, GroceryPurchase.self,
+        CareRoutine.self, CareStep.self, CareStepLog.self, CareDayType.self, CareDayOverride.self, CareProduct.self,
     ]
 
     static func makeContainer(inMemory: Bool = false) -> ModelContainer {

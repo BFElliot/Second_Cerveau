@@ -41,11 +41,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     /// Ce que l'onglet contiendra, affiché tant qu'il n'est pas construit.
     var plannedFeatures: [String] {
         switch self {
-        case .today, .focus, .work, .calendar, .rules, .groceries: []
-        case .selfCare:
-            ["Routines matin, soir et cheveux, étape par étape",
-             "Type de jour (exfoliation, rétinol, récupération…)",
-             "Inventaire des produits et badge « à racheter »"]
+        case .today, .focus, .work, .calendar, .rules, .groceries, .selfCare: []
         case .fitness:
             ["Objectif de séances par semaine",
              "Journal d'entraînement (activité, heure, durée, notes)",
