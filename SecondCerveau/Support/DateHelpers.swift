@@ -61,7 +61,7 @@ extension Date {
     }
 
     /// « samedi » → « Samedi »
-    var weekdayName: String { fr("EEEE").capitalized(with: AppLocale.current) }
+    var weekdayName: String { fr("EEEE").capitalizedFirst }
     /// « Sam »
     var weekdayShort: String {
         let s = fr("EEE").replacingOccurrences(of: ".", with: "")
@@ -70,11 +70,18 @@ extension Date {
     /// « 5 déc. »
     var dayMonthShort: String { fr("d MMM") }
     /// « Lundi 7 décembre »
-    var longDayTitle: String { fr("EEEEdMMMM").capitalized(with: AppLocale.current) }
+    var longDayTitle: String { fr("EEEEdMMMM").capitalizedFirst }
+    /// « Lun 7 déc. »
+    var shortDayTitle: String { "\(weekdayShort) \(dayMonthShort)" }
     /// « Décembre 2026 »
-    var monthYearTitle: String { fr("MMMMy").capitalized(with: AppLocale.current) }
+    var monthYearTitle: String { fr("MMMMy").capitalizedFirst }
     /// « 09:30 »
     var clock: String { fr("HH:mm") }
+}
+
+extension String {
+    /// Majuscule sur la première lettre seulement (« lundi 7 décembre » → « Lundi 7 décembre »).
+    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }
 
 enum DateRange {

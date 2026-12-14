@@ -15,9 +15,12 @@ tags: [roadmap]
 - [x] Navigation par onglets en pilules
 - [x] Personnalisation : thèmes, éditeur, plages horaires
 
+- [x] Onglets Aujourd'hui, Travail, Calendrier
+- [x] Tests de la logique des plages horaires (10 tests)
+
 ## En cours
 
-- [ ] Onglets Aujourd'hui, Travail, Calendrier
+- [ ] Choisir le prochain onglet (proposition : Cerveau, cœur du « second cerveau »)
 
 ## À venir
 

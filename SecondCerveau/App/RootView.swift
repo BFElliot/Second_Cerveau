@@ -31,17 +31,30 @@ private struct RootContent: View {
         .background(AppBackground())
         .foregroundStyle(theme.palette.textPrimary.color)
         .environment(\.isCompactLayout, compact)
+        .environment(\.openTab, OpenTabAction { tabRaw = $0.rawValue })
         .onGeometryChange(for: Bool.self) { $0.size.width < 720 } action: { compact = $0 }
         .sheet(isPresented: $showSettings) {
             ThemeHost { SettingsView(isSheet: true) }
         }
+        .onAppear(perform: applyLaunchArguments)
+    }
+
+    /// Arguments de test : `-tab work` ouvre un onglet, `-settings` ouvre la personnalisation.
+    private func applyLaunchArguments() {
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-tab"), i + 1 < args.count, let tab = AppTab(rawValue: args[i + 1]) {
+            tabRaw = tab.rawValue
+        }
+        if args.contains("-settings") { showSettings = true }
     }
 
     @ViewBuilder
     private func page(for tab: AppTab) -> some View {
         switch tab {
-        default:
-            ComingSoonView(tab: tab)
+        case .today: TodayView()
+        case .work: WorkView()
+        case .calendar: CalendarView()
+        default: ComingSoonView(tab: tab)
         }
     }
 }
@@ -70,7 +83,6 @@ private struct TopBar: View {
             } else {
                 HStack(spacing: 12) {
                     AvatarButton(action: onOpenSettings)
-                        .frame(width: 170, alignment: .leading)
                     Spacer(minLength: 0)
                     ViewThatFits(in: .horizontal) {
                         PillTabBar(selection: $selection, scrolls: false)
@@ -81,9 +93,8 @@ private struct TopBar: View {
                         ThemeQuickMenu(onCustomize: onOpenSettings)
                         SyncBadge()
                     }
-                    .frame(width: 170, alignment: .trailing)
                 }
-                .padding(.horizontal, 28)
+                .padding(.horizontal, 24)
             }
         }
         #if os(macOS)
@@ -104,17 +115,19 @@ struct PillTabBar: View {
 
     var body: some View {
         if scrolls {
+            // Le fond en pilule reste fixe, seuls les onglets défilent à l'intérieur.
             ScrollViewReader { proxy in
                 ScrollView(.horizontal) {
-                    pills.padding(.horizontal, 1)
+                    pills
                 }
                 .scrollIndicators(.hidden)
                 .onChange(of: selection, initial: true) { _, tab in
                     withAnimation { proxy.scrollTo(tab, anchor: .center) }
                 }
             }
+            .modifier(PillChrome())
         } else {
-            pills
+            pills.modifier(PillChrome())
         }
     }
 
@@ -128,7 +141,7 @@ struct PillTabBar: View {
                     Text(tab.title)
                         .font(.system(size: 13, weight: selected ? .semibold : .regular))
                         .foregroundStyle(selected ? theme.palette.onAccent.color : theme.palette.textSecondary.color)
-                        .padding(.horizontal, 13)
+                        .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .background {
                             if selected {
@@ -143,10 +156,20 @@ struct PillTabBar: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
-        .padding(4)
-        .background(Capsule().fill(theme.palette.card.color))
-        .overlay(Capsule().strokeBorder(theme.palette.cardBorder.color))
-        .shadow(color: .black.opacity(theme.isDark ? 0.2 : 0.04), radius: 8, y: 3)
+    }
+}
+
+/// Fond en pilule de la barre d'onglets.
+private struct PillChrome: ViewModifier {
+    @Environment(\.theme) private var theme
+
+    func body(content: Content) -> some View {
+        content
+            .padding(4)
+            .background(Capsule().fill(theme.palette.card.color))
+            .clipShape(Capsule())
+            .overlay(Capsule().strokeBorder(theme.palette.cardBorder.color))
+            .shadow(color: .black.opacity(theme.isDark ? 0.2 : 0.04), radius: 8, y: 3)
     }
 }
 

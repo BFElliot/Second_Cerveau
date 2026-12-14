@@ -48,7 +48,8 @@ private struct Pebble: View {
         GeometryReader { geo in
             let w = geo.size.width
             ZStack(alignment: .leading) {
-                // Partie non faite : teinte pâle.
+                // Partie non faite : teinte pâle, sur un fond opaque pour masquer le galet du dessous.
+                Ellipse().fill(theme.palette.card.opacity(1).color)
                 Ellipse().fill(color.opacity(0.28))
                 // Partie faite : couleur pleine, de gauche à droite.
                 Ellipse().fill(color)
