@@ -7,9 +7,9 @@ date: 2026-12-14
 # Analyse de la vidéo modèle
 
 Source : `video modele/Exemple_1.mov`, vidéo verticale de 12 s (720×1280, 30 fps), un MacBook filmé.
-L'app montrée est **une app tierce**. C'est un produit tiers : on s'inspire de sa **structure** et de son **ambiance**, sans reprendre son nom ni son identité. Voir [[Design system]] et [[Décisions]].
+L'app montrée est un **produit tiers**, présenté dans une vidéo publiée sur les réseaux sociaux. On s'inspire de sa **structure** et de son **ambiance**, sans reprendre son nom, son identité ni ses contenus. Voir [[Design system]] et [[Décisions]].
 
-Captures : `Références/captures/`.
+Captures : dossier local `Références/captures-privees/`, **non versionné** (contenu tiers, jamais publié sur GitHub). Les images ci-dessous ne s'affichent donc que dans le coffre local.
 
 ## Structure globale
 

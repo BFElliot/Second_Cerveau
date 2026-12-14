@@ -14,13 +14,13 @@ Format : date, décision, raison. Les plus récentes en bas.
 
 ## 2026-12-14 : vidéo modèle hors du dépôt
 
-- **Décision** : `video modele/` est ignoré par git ; seules les captures recadrées (`Références/captures/`) sont versionnées.
+- **Décision** : `video modele/` est ignoré par git, tout comme les captures recadrées de la vidéo (`Références/captures-privees/`, voir la décision « dépôt public » plus bas).
 - **Raison** : binaire de 7,7 Mo et contenu tiers. Les captures suffisent comme référence de design.
 
 ## 2026-12-14 : s'inspirer de la structure, pas de l'identité
 
 - **Décision** : on reprend l'organisation par onglets et l'ambiance (crème, cartes, pilule noire), mais l'app a son propre nom et sa propre identité.
-- **Raison** : une app tierce est un produit tiers.
+- **Raison** : l'app de la vidéo est un produit tiers.
 
 ## 2026-12-14 : SwiftUI natif + synchro iCloud
 
@@ -70,3 +70,13 @@ Format : date, décision, raison. Les plus récentes en bas.
 ## 2026-12-14 : nom confirmé
 
 - **Décision** : « Second Cerveau » est conservé pour l'instant.
+
+## 2026-12-14 : dépôt GitHub public, historique nettoyé
+
+- **Décision** : le dépôt est **public**. Rien de tiers ni de personnel ne doit y être publié.
+- **Actions** (historique local réécrit avec `git filter-repo` avant le premier envoi) :
+  - les 9 captures de l'app de la vidéo sont retirées de tout l'historique et gardées en local dans `Références/captures-privees/` (ignoré par git) ;
+  - le nom de l'app tierce, le compte de son autrice et les détails personnels tirés de son écran sont retirés des notes ;
+  - les commits utilisent l'adresse **noreply de GitHub** au lieu de l'e-mail 42, et ce dépôt est configuré pour la garder ;
+  - les commits nettoyés sont rattachés au commit initial de GitHub : l'envoi est un simple ajout, sans écrasement.
+- Sauvegarde de l'historique d'avant nettoyage : bundle git local, hors du dépôt.
