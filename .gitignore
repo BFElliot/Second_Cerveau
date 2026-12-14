@@ -1,22 +1,69 @@
+# ─────────────────────────────────────────────
+# Second Cerveau : fichiers à ne pas versionner
+# ─────────────────────────────────────────────
+
 # macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon?
+.Spotlight-V100
+.Trashes
 
 # Vidéo de référence (binaire lourd, contenu tiers) : voir Memoire/Décisions.md
 video modele/
+*.mov
+*.mp4
 
-# Obsidian : état local de l'interface
+# Xcode : projet généré par XcodeGen depuis project.yml (lancer `make project`)
+*.xcodeproj/
+*.xcworkspace/
+!*.xcodeproj/project.xcworkspace/
+
+# Xcode : produits de compilation et état local
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+timeline.xctimeline
+playground.xcworkspace
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# Signature et secrets (ne jamais publier)
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+AuthKey_*.p8
+.env
+.env.*
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Claude Code : réglages locaux
+.claude/settings.local.json
+
+# Obsidian : état local de l'interface du coffre Memoire/
 Memoire/.obsidian/workspace.json
 Memoire/.obsidian/workspace-mobile.json
 Memoire/.obsidian/cache
+Memoire/.obsidian/plugins/*/data.json
 Memoire/.trash/
-
-# Xcode
-build/
-DerivedData/
-*.xcuserstate
-xcuserdata/
-*.xcscmblueprint
-.swiftpm/
-
-# XcodeGen : le projet est régénéré depuis project.yml
-SecondCerveau.xcodeproj/
