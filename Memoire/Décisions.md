@@ -21,3 +21,33 @@ Format : date, décision, raison. Les plus récentes en bas.
 
 - **Décision** : on reprend l'organisation par onglets et l'ambiance (crème, cartes, pilule noire), mais l'app a son propre nom et sa propre identité.
 - **Raison** : une app tierce est un produit tiers.
+
+## 2026-12-14 : SwiftUI natif + synchro iCloud
+
+- **Décision** : une seule app **SwiftUI** multiplateforme (macOS + iOS), données en **SwiftData**, synchro **iCloud (CloudKit)**.
+- **Raison** : rendu natif sur les deux appareils, un seul code, synchro sans serveur à maintenir.
+- **Conséquences** :
+  - un compte Apple Developer payant est nécessaire pour activer iCloud et installer durablement sur l'iPhone ;
+  - modèles compatibles CloudKit : propriétés optionnelles ou avec valeur par défaut, pas de contrainte d'unicité, relations optionnelles ;
+  - tant que l'entitlement iCloud n'est pas configuré, les données restent locales (`cloudKitDatabase: .automatic`).
+- Projet généré avec **XcodeGen** (`project.yml`) ; le `.xcodeproj` est régénéré et non versionné.
+
+## 2026-12-14 : périmètre = 9 onglets + espace « Cerveau »
+
+- **Décision** : les 9 onglets de la vidéo (Today, Work, Calendar, Groceries, Self-care, Fitness, Notebook, Money, Rules) **plus** un 10e espace de connaissances : capture rapide, notes liées par `[[liens]]`, tags, recherche globale.
+- **Raison** : faire un vrai « second cerveau », pas seulement un planner.
+
+## 2026-12-14 : esthétique de la vidéo + personnalisation
+
+- **Décision** : style de la vidéo par défaut, plus un module **Personnalisation** :
+  - thèmes modifiables (couleurs, arrondis, typographie) et thèmes créés par l'utilisateur ;
+  - **plages horaires** : un thème s'applique automatiquement selon l'heure (et les jours choisis).
+- **Raison** : demande explicite, pour adapter l'app à l'envie du moment ou au moment de la journée.
+
+## 2026-12-14 : navigation iPhone en pilules
+
+- **Décision** : sur iPhone comme sur Mac, une barre d'onglets en pilules en haut ; sur iPhone elle défile horizontalement.
+
+## 2026-12-14 : interface en français
+
+- **Décision** (par défaut, à confirmer) : libellés en français, textes centralisés dans un String Catalog pour ajouter l'anglais plus tard (le bouton `EN` de la vidéo).

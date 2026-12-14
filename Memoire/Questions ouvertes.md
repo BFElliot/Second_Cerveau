@@ -4,11 +4,17 @@ tags: [questions]
 
 # Questions ouvertes
 
-- [ ] Technologie : SwiftUI natif (Mac + iPhone) ou autre ?
-- [ ] Synchro Mac ↔ iPhone : compte Apple Developer payant (iCloud / CloudKit) ?
-- [ ] Onglets à garder parmi les 9 de la vidéo, et onglets à ajouter
-- [ ] Contenu de l'onglet **Rules** (jamais montré dans la vidéo)
-- [ ] Esthétique : fidèle à la vidéo, avec ou sans mode sombre
-- [ ] Langue de l'interface : FR, EN ou bilingue
-- [ ] Navigation iPhone : 9 onglets ne tiennent pas dans une barre d'onglets iOS
-- [ ] Nom de l'app
+## Tranchées le 2026-12-14 (voir [[Décisions]])
+
+- [x] Technologie : SwiftUI natif + synchro iCloud
+- [x] Onglets : les 9 de la vidéo + espace « Cerveau »
+- [x] Esthétique : style de la vidéo + module Personnalisation (thèmes, plages horaires)
+- [x] Navigation iPhone : pilules en haut, défilantes
+
+## À trancher
+
+- [ ] **Compte Apple Developer** : Team ID à fournir pour activer iCloud et signer l'app sur l'iPhone
+- [ ] Contenu de l'onglet **Rules** (jamais montré dans la vidéo). Hypothèse de départ : liste de règles ou principes personnels, cochables chaque jour
+- [ ] Plages de personnalisation : seulement des heures ou jours de la semaine, ou aussi des **périodes de dates** (ex. thème de Noël du 1er au 31 décembre) ?
+- [ ] Langue : français par défaut, anglais plus tard ?
+- [ ] Nom définitif de l'app (nom de travail : « Second Cerveau »)
