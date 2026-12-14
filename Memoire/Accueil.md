@@ -4,7 +4,7 @@ tags: [index]
 
 # Second Cerveau : mémoire du projet
 
-Coffre Obsidian qui garde la mémoire du projet : app « second cerveau » pour **macOS** et **iPhone**.
+Coffre Obsidian qui garde la mémoire du projet : app « second cerveau » pour **macOS** et **iPhone** (SwiftUI, données locales).
 Il est mis à jour à chaque action, et chaque action donne lieu à un commit git.
 
 ## Carte du coffre
@@ -15,6 +15,10 @@ Il est mis à jour à chaque action, et chaque action donne lieu à un commit gi
 - [[Questions ouvertes]] : ce qui reste à trancher
 - [[Roadmap]] : étapes prévues
 - `Journal/` : une note par jour avec le détail des actions
+
+## Tester l'app
+
+Voir le `README.md` à la racine du dépôt : `make mac-demo`, `make iphone-demo`, `make test`.
 
 ## État actuel
 

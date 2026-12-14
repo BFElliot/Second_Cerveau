@@ -25,6 +25,8 @@ App personnelle d'organisation pour **Mac** et **iPhone**, écrite en SwiftUI : 
 
 **Personnalisation** (avatar en haut à gauche, ou `⌘,` sur Mac) : 6 thèmes intégrés, éditeur de thème (couleurs, arrondis, police, style des cartes) et changement automatique de thème selon des plages horaires.
 
+<img src="docs/images/personnalisation.jpg" alt="Personnalisation" width="600">
+
 ## Prérequis
 
 - macOS 15 ou plus récent
