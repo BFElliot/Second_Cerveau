@@ -53,6 +53,10 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ebourdet.SecondCerveauTests
         GENERATE_INFOPLIST_FILE: YES
+        # L'exécutable de l'app n'est pas au même endroit sur Mac et sur iOS
+        "TEST_HOST[sdk=macosx*]": $(BUILT_PRODUCTS_DIR)/SecondCerveau.app/Contents/MacOS/SecondCerveau
+        "TEST_HOST[sdk=iphone*]": $(BUILT_PRODUCTS_DIR)/SecondCerveau.app/SecondCerveau
+        BUNDLE_LOADER: $(TEST_HOST)
 
 schemes:
   SecondCerveau:
