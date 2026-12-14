@@ -37,10 +37,18 @@ Prochaine phase : améliorer chaque onglet avec les fonctionnalités dont tu as 
 - XP : règle cochée, journée respectée, paliers de série.
 - Tes besoins : …
 
-## Courses 🔜
-- Idées (vidéo) : listes datées avec quantités, repas de la semaine (petit-déj / déjeuner / dîner), copier la semaine précédente.
-- XP possible : repas planifiés, liste terminée.
-- Tes besoins : …
+## Courses ✅ (base)
+- Tes besoins (2026-12-14) :
+  - ajouter des aliments à la main pour chaque repas ;
+  - recettes avec quantités, choisies jour par jour, qui génèrent la liste ;
+  - quantités adaptées au nombre de personnes ;
+  - historique des courses ;
+  - stock de la maison déduit de la liste.
+- Fait :
+  - sections Semaine / Liste / Recettes / Stock / Historique ;
+  - articles hors repas, copie de la semaine précédente ;
+  - « Terminer les courses », avec ajout des achats au stock en option.
+- À peaufiner : catégories de rayon, partage de la liste, stock qui baisse quand un repas est cuisiné, unités par produit.
 
 ## Soins 🔜
 - Idées (vidéo) : routines matin / soir / cheveux étape par étape, type de jour (exfoliation, rétinol, récupération…), inventaire de produits, badge « à racheter », remplacement de produit.

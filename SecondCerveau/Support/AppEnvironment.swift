@@ -14,3 +14,12 @@ extension EnvironmentValues {
         set { self[OpenTabKey.self] = newValue }
     }
 }
+
+/// Lecture des arguments de lancement de test (`-tab focus`, `-section list`…).
+enum LaunchArgs {
+    static func value(after flag: String) -> String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
+}

@@ -82,6 +82,11 @@ extension Date {
 extension String {
     /// Majuscule sur la première lettre seulement (« lundi 7 décembre » → « Lundi 7 décembre »).
     var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
+
+    /// Ordre alphabétique français (« Œufs » avec les « O », sans tenir compte des majuscules).
+    func frenchPrecedes(_ other: String) -> Bool {
+        compare(other, options: [.caseInsensitive], range: nil, locale: AppLocale.current) == .orderedAscending
+    }
 }
 
 enum DateRange {

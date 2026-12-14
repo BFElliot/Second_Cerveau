@@ -107,6 +107,73 @@ enum DemoData {
             }
         }
 
+        seedGroceries(context, today: today)
+
         try? context.save()
+    }
+
+    // MARK: Courses
+
+    private static func seedGroceries(_ context: ModelContext, today: Date) {
+        func recipe(_ name: String, serves: Int, notes: String = "", _ items: [(String, Double, GroceryUnit)]) -> Recipe {
+            let r = Recipe(name: name, servings: serves, notes: notes)
+            context.insert(r)
+            for (i, item) in items.enumerated() {
+                let ingredient = RecipeIngredient(name: item.0, quantity: item.1, unit: item.2, order: i)
+                context.insert(ingredient)
+                ingredient.recipe = r
+            }
+            return r
+        }
+        let lasagnes = recipe("Lasagnes", serves: 4, notes: "Four 180 °C, 40 min.", [
+            ("Feuilles de lasagne", 250, .g), ("Bœuf haché", 500, .g), ("Coulis de tomate", 700, .ml),
+            ("Oignon", 1, .piece), ("Mozzarella", 2, .piece), ("Lait", 0.5, .l), ("Farine", 40, .g), ("Beurre", 40, .g),
+        ])
+        let crepes = recipe("Crêpes", serves: 4, notes: "Laisser reposer la pâte 1 h.", [
+            ("Farine", 250, .g), ("Œufs", 4, .piece), ("Lait", 0.5, .l), ("Sucre", 2, .tbsp), ("Beurre", 30, .g),
+        ])
+        let porridge = recipe("Porridge banane", serves: 1, [
+            ("Flocons d'avoine", 50, .g), ("Lait", 200, .ml), ("Banane", 1, .piece), ("Miel", 1, .tsp),
+        ])
+        let quinoa = recipe("Salade de quinoa", serves: 2, [
+            ("Quinoa", 150, .g), ("Tomates cerises", 250, .g), ("Concombre", 1, .piece), ("Feta", 100, .g),
+            ("Citron", 1, .piece), ("Huile d'olive", 2, .tbsp),
+        ])
+
+        let week = today.startOfWeek
+        func plan(_ offset: Int, _ slot: MealSlot, _ r: Recipe?, people: Int = 2, items: [(String, Double, GroceryUnit)] = []) {
+            let meal = PlannedMeal(day: week.adding(days: offset), slot: slot, people: people)
+            context.insert(meal)
+            meal.recipe = r
+            for item in items {
+                let m = MealItem(name: item.0, quantity: item.1, unit: item.2)
+                context.insert(m)
+                m.meal = meal
+            }
+        }
+        for offset in 0..<5 { plan(offset, .breakfast, porridge, people: 1) }
+        plan(0, .dinner, lasagnes, people: 4)
+        plan(1, .lunch, quinoa, people: 2)
+        plan(2, .snack, crepes, people: 6)
+        plan(3, .lunch, quinoa, people: 1)
+        plan(4, .dinner, nil, items: [("Pizza surgelée", 1, .piece), ("Salade verte", 1, .piece)])
+        plan(5, .breakfast, nil, items: [("Croissants", 4, .piece), ("Jus d'orange", 1, .l)])
+        plan(0, .extra, nil, items: [("Liquide vaisselle", 1, .piece), ("Café", 1, .pack)])
+
+        for (name, qty, unit) in [("Farine", 1.0, GroceryUnit.kg), ("Œufs", 2, .piece), ("Lait", 1, .l),
+                                  ("Sucre", 0.5, .kg), ("Huile d'olive", 1, .l), ("Miel", 1, .piece), ("Quinoa", 0, .g)] {
+            context.insert(PantryItem(name: name, quantity: qty, unit: unit))
+        }
+
+        // Courses de la semaine dernière, terminées
+        let last = GroceryWeek(weekStart: week.adding(days: -7))
+        context.insert(last)
+        last.completedAt = week.adding(days: -6).at(minute: 18 * 60)
+        for (name, qty, bought) in [("Bananes", "5", true), ("Flocons d'avoine", "250 g", true), ("Poulet", "600 g", true),
+                                    ("Riz basmati", "500 g", true), ("Brocolis", "2", false), ("Yaourts", "1 paquet", true)] {
+            let purchase = GroceryPurchase(name: name, quantityText: qty, bought: bought, sources: "")
+            context.insert(purchase)
+            purchase.week = last
+        }
     }
 }
