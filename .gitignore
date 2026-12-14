@@ -17,3 +17,6 @@ DerivedData/
 xcuserdata/
 *.xcscmblueprint
 .swiftpm/
+
+# XcodeGen : le projet est régénéré depuis project.yml
+SecondCerveau.xcodeproj/
